@@ -1,0 +1,1718 @@
+[
+  {
+    "done": 0,
+    "items": [
+      {
+        "item": "Login / authenticate",
+        "proof": null
+      },
+      {
+        "item": "Server select",
+        "proof": null
+      },
+      {
+        "item": "Character select",
+        "proof": null
+      },
+      {
+        "item": "Enter world (zone load)",
+        "proof": null
+      },
+      {
+        "item": "Zone transition",
+        "proof": null
+      },
+      {
+        "item": "Logout",
+        "proof": null
+      },
+      {
+        "item": "Disconnect / reconnect",
+        "proof": null
+      },
+      {
+        "item": "Heartbeat / ping",
+        "proof": null
+      }
+    ],
+    "name": "Session & Authentication",
+    "percent": 0,
+    "total": 8
+  },
+  {
+    "done": 0,
+    "items": [
+      {
+        "item": "Open / close inventory",
+        "proof": null
+      },
+      {
+        "item": "Move item (slot to slot)",
+        "proof": null
+      },
+      {
+        "item": "Stack split",
+        "proof": null
+      },
+      {
+        "item": "Drop item",
+        "proof": null
+      },
+      {
+        "item": "Pick up item (world)",
+        "proof": null
+      },
+      {
+        "item": "Salvage item",
+        "proof": null
+      },
+      {
+        "item": "Repair item",
+        "proof": null
+      },
+      {
+        "item": "Equip / unequip item",
+        "proof": null
+      },
+      {
+        "item": "Inspect item (tooltip fetch)",
+        "proof": null
+      },
+      {
+        "item": "equip bag ( For added weight )",
+        "proof": null
+      },
+      {
+        "item": "Lock / unlock item",
+        "proof": null
+      },
+      {
+        "item": "Rename item",
+        "proof": null
+      },
+      {
+        "item": "Rename item › housing",
+        "proof": null
+      },
+      {
+        "item": "Rename item › storage labels",
+        "proof": null
+      },
+      {
+        "item": "Loadouts",
+        "proof": null
+      },
+      {
+        "item": "Loadouts › Create",
+        "proof": null
+      },
+      {
+        "item": "Loadouts › rename",
+        "proof": null
+      },
+      {
+        "item": "Loadouts › delete",
+        "proof": null
+      },
+      {
+        "item": "Loadouts › change items in the loadout",
+        "proof": null
+      }
+    ],
+    "name": "Inventory & Items",
+    "percent": 0,
+    "total": 19
+  },
+  {
+    "done": 0,
+    "items": [
+      {
+        "item": "Open trading post UI",
+        "proof": null
+      },
+      {
+        "item": "Search listings (filters: item type, tier, price, stat)",
+        "proof": null
+      },
+      {
+        "item": "Buy listing (instant buy)",
+        "proof": null
+      },
+      {
+        "item": "Post sell order",
+        "proof": null
+      },
+      {
+        "item": "Post buy order",
+        "proof": null
+      },
+      {
+        "item": "Cancel active listing",
+        "proof": null
+      },
+      {
+        "item": "View my active orders",
+        "proof": null
+      },
+      {
+        "item": "Collect fulfilled order / gold",
+        "proof": null
+      },
+      {
+        "item": "Browse price history",
+        "proof": null
+      }
+    ],
+    "name": "Trading Post",
+    "percent": 0,
+    "total": 9
+  },
+  {
+    "done": 0,
+    "items": [
+      {
+        "item": "Open crafting station (smithy, kitchen, arcane repository, etc.)",
+        "proof": null
+      },
+      {
+        "item": "Select recipe",
+        "proof": null
+      },
+      {
+        "item": "Craft item (single)",
+        "proof": null
+      },
+      {
+        "item": "Craft item (batch)",
+        "proof": null
+      },
+      {
+        "item": "Apply crafting mod / azoth",
+        "proof": null
+      },
+      {
+        "item": "Add secondary resources (perks / gem slots)",
+        "proof": null
+      },
+      {
+        "item": "View recipe requirements",
+        "proof": null
+      }
+    ],
+    "name": "Crafting",
+    "percent": 0,
+    "total": 7
+  },
+  {
+    "done": 0,
+    "items": [
+      {
+        "item": "Gather node (mine ore, harvest plant, fell tree, skin animal, fish)",
+        "proof": null
+      },
+      {
+        "item": "Equip gathering tool",
+        "proof": null
+      },
+      {
+        "item": "Node respawn / state sync (server-side - Wait until things respawn)",
+        "proof": null
+      },
+      {
+        "item": "Track resource on map",
+        "proof": null
+      }
+    ],
+    "name": "Gathering",
+    "percent": 0,
+    "total": 4
+  },
+  {
+    "done": 0,
+    "items": [
+      {
+        "item": "Open refining station (smelter, tannery, loom, stonecutting table, woodshop)",
+        "proof": null
+      },
+      {
+        "item": "Refine material (single)",
+        "proof": null
+      },
+      {
+        "item": "Refine material (batch)",
+        "proof": null
+      }
+    ],
+    "name": "Refining",
+    "percent": 0,
+    "total": 3
+  },
+  {
+    "done": 0,
+    "items": [
+      {
+        "item": "Purchase house",
+        "proof": null
+      },
+      {
+        "item": "Enter / exit house",
+        "proof": null
+      },
+      {
+        "item": "Place furniture",
+        "proof": null
+      },
+      {
+        "item": "Move / rotate furniture",
+        "proof": null
+      },
+      {
+        "item": "Remove furniture",
+        "proof": null
+      },
+      {
+        "item": "Set house name",
+        "proof": null
+      },
+      {
+        "item": "Set house permissions (public / private / company)",
+        "proof": null
+      },
+      {
+        "item": "Pay rent / upkeep",
+        "proof": null
+      },
+      {
+        "item": "View house score",
+        "proof": null
+      },
+      {
+        "item": "Visit another player's house",
+        "proof": null
+      },
+      {
+        "item": "Use trophy (buff apply)",
+        "proof": null
+      }
+    ],
+    "name": "Housing",
+    "percent": 0,
+    "total": 11
+  },
+  {
+    "done": 0,
+    "items": [
+      {
+        "item": "Open town storage chest",
+        "proof": null
+      },
+      {
+        "item": "Deposit item to storage",
+        "proof": null
+      },
+      {
+        "item": "Withdraw item from storage",
+        "proof": null
+      },
+      {
+        "item": "Transfer between settlement storages",
+        "proof": null
+      },
+      {
+        "item": "View storage capacity",
+        "proof": null
+      },
+      {
+        "item": "Upgrade storage (equip bag)",
+        "proof": null
+      }
+    ],
+    "name": "Settlements & Storage",
+    "percent": 0,
+    "total": 6
+  },
+  {
+    "done": 0,
+    "items": [
+      {
+        "item": "Fast travel to settlement (Azoth cost)",
+        "proof": null
+      },
+      {
+        "item": "Fast travel to inn (recall)",
+        "proof": null
+      },
+      {
+        "item": "Set inn recall location",
+        "proof": null
+      },
+      {
+        "item": "Fast travel to camp",
+        "proof": null
+      },
+      {
+        "item": "Use Azoth gate / spirit shrine",
+        "proof": null
+      }
+    ],
+    "name": "Fast Travel",
+    "percent": 0,
+    "total": 5
+  },
+  {
+    "done": 0,
+    "items": [
+      {
+        "item": "Place camp",
+        "proof": null
+      },
+      {
+        "item": "Upgrade camp tier",
+        "proof": null
+      },
+      {
+        "item": "Craft at camp",
+        "proof": null
+      },
+      {
+        "item": "Respawn at camp",
+        "proof": null
+      }
+    ],
+    "name": "Camp",
+    "percent": 0,
+    "total": 4
+  },
+  {
+    "done": 0,
+    "items": [
+      {
+        "item": "Level up (XP threshold crossed)",
+        "proof": null
+      },
+      {
+        "item": "Attribute point allocation (STR, DEX, INT, FOC, CON)",
+        "proof": null
+      },
+      {
+        "item": "Weapon mastery XP gain",
+        "proof": null
+      },
+      {
+        "item": "Weapon mastery point spend (skill tree)",
+        "proof": null
+      },
+      {
+        "item": "Trade skill XP gain / level up",
+        "proof": null
+      },
+      {
+        "item": "Territory standing XP gain",
+        "proof": null
+      },
+      {
+        "item": "Territory standing perk selection",
+        "proof": null
+      },
+      {
+        "item": "Gear score update",
+        "proof": null
+      },
+      {
+        "item": "Equip load change (light / medium / heavy)",
+        "proof": null
+      }
+    ],
+    "name": "Character & Progression",
+    "percent": 0,
+    "total": 9
+  },
+  {
+    "done": 0,
+    "items": [
+      {
+        "item": "Basic attack (light / heavy)",
+        "proof": null
+      },
+      {
+        "item": "Dodge / roll",
+        "proof": null
+      },
+      {
+        "item": "Block",
+        "proof": null
+      },
+      {
+        "item": "Use ability (slot 1 / 2 / 3 per weapon)",
+        "proof": null
+      },
+      {
+        "item": "Weapon swap",
+        "proof": null
+      },
+      {
+        "item": "Use consumable (potion, food, coating)",
+        "proof": null
+      },
+      {
+        "item": "Take damage",
+        "proof": null
+      },
+      {
+        "item": "Apply debuff / DoT",
+        "proof": null
+      },
+      {
+        "item": "Die / respawn",
+        "proof": null
+      },
+      {
+        "item": "Critical hit",
+        "proof": null
+      },
+      {
+        "item": "Headshot",
+        "proof": null
+      }
+    ],
+    "name": "Combat (Player Actions)",
+    "percent": 0,
+    "total": 11
+  },
+  {
+    "done": 0,
+    "items": [
+      {
+        "item": "Start expedition (dungeon entry)",
+        "proof": null
+      },
+      {
+        "item": "Expedition checkpoint reached",
+        "proof": null
+      },
+      {
+        "item": "Boss aggro / phase change",
+        "proof": null
+      },
+      {
+        "item": "Expedition complete / loot chest",
+        "proof": null
+      },
+      {
+        "item": "Corrupted breach spawn",
+        "proof": null
+      },
+      {
+        "item": "Close corrupted breach",
+        "proof": null
+      },
+      {
+        "item": "Contribute to breach",
+        "proof": null
+      },
+      {
+        "item": "Elite chest open",
+        "proof": null
+      },
+      {
+        "item": "Named enemy kill / loot",
+        "proof": null
+      }
+    ],
+    "name": "PvE Content",
+    "percent": 0,
+    "total": 9
+  },
+  {
+    "done": 0,
+    "items": [
+      {
+        "item": "Queue for CTF",
+        "proof": null
+      },
+      {
+        "item": "Pick up flag",
+        "proof": null
+      },
+      {
+        "item": "Drop flag",
+        "proof": null
+      },
+      {
+        "item": "Return own flag",
+        "proof": null
+      },
+      {
+        "item": "Score flag capture",
+        "proof": null
+      },
+      {
+        "item": "CTF match end / reward",
+        "proof": null
+      },
+      {
+        "item": "Toggle PvP flag on / off",
+        "proof": null
+      },
+      {
+        "item": "Kill flagged player",
+        "proof": null
+      },
+      {
+        "item": "Receive PvP XP / reward",
+        "proof": null
+      },
+      {
+        "item": "Send duel request",
+        "proof": null
+      },
+      {
+        "item": "Accept / decline duel",
+        "proof": null
+      },
+      {
+        "item": "Duel start / end",
+        "proof": null
+      },
+      {
+        "item": "Duel result",
+        "proof": null
+      },
+      {
+        "item": "Queue for Outpost Rush",
+        "proof": null
+      },
+      {
+        "item": "Match found / accept",
+        "proof": null
+      },
+      {
+        "item": "Capture outpost point",
+        "proof": null
+      },
+      {
+        "item": "Scoreboard update",
+        "proof": null
+      },
+      {
+        "item": "Match end / reward",
+        "proof": null
+      },
+      {
+        "item": "Queue for arena",
+        "proof": null
+      },
+      {
+        "item": "Match found / accept",
+        "proof": null
+      },
+      {
+        "item": "Round result",
+        "proof": null
+      },
+      {
+        "item": "Match end / reward",
+        "proof": null
+      },
+      {
+        "item": "Declare war",
+        "proof": null
+      },
+      {
+        "item": "Join war roster",
+        "proof": null
+      },
+      {
+        "item": "War starts",
+        "proof": null
+      },
+      {
+        "item": "Fort door / wall destroyed",
+        "proof": null
+      },
+      {
+        "item": "Point captured",
+        "proof": null
+      },
+      {
+        "item": "War ends (attacker / defender win)",
+        "proof": null
+      },
+      {
+        "item": "Post-war territory ownership update",
+        "proof": null
+      },
+      {
+        "item": "Invasion triggered",
+        "proof": null
+      },
+      {
+        "item": "Sign up for invasion",
+        "proof": null
+      },
+      {
+        "item": "Wave start / end",
+        "proof": null
+      },
+      {
+        "item": "Fort point damage",
+        "proof": null
+      },
+      {
+        "item": "Invasion outcome",
+        "proof": null
+      }
+    ],
+    "name": "PvP Systems",
+    "percent": 0,
+    "total": 34
+  },
+  {
+    "done": 0,
+    "items": [
+      {
+        "item": "Join faction",
+        "proof": null
+      },
+      {
+        "item": "Faction mission accept",
+        "proof": null
+      },
+      {
+        "item": "Faction mission complete",
+        "proof": null
+      },
+      {
+        "item": "Faction token earn",
+        "proof": null
+      },
+      {
+        "item": "Faction rank up",
+        "proof": null
+      },
+      {
+        "item": "Faction vendor purchase",
+        "proof": null
+      },
+      {
+        "item": "Create company",
+        "proof": null
+      },
+      {
+        "item": "Invite to company",
+        "proof": null
+      },
+      {
+        "item": "Accept / decline company invite",
+        "proof": null
+      },
+      {
+        "item": "Promote / demote member",
+        "proof": null
+      },
+      {
+        "item": "Kick member",
+        "proof": null
+      },
+      {
+        "item": "Leave company",
+        "proof": null
+      },
+      {
+        "item": "Company declaration of war",
+        "proof": null
+      },
+      {
+        "item": "Company territory claim",
+        "proof": null
+      },
+      {
+        "item": "Company treasury deposit / withdraw",
+        "proof": null
+      },
+      {
+        "item": "Company governor / consul role change",
+        "proof": null
+      }
+    ],
+    "name": "Faction & Company (Guild)",
+    "percent": 0,
+    "total": 16
+  },
+  {
+    "done": 0,
+    "items": [
+      {
+        "item": "Accept quest",
+        "proof": null
+      },
+      {
+        "item": "Quest objective update (progress tick)",
+        "proof": null
+      },
+      {
+        "item": "Quest item picked up",
+        "proof": null
+      },
+      {
+        "item": "Turn in quest",
+        "proof": null
+      },
+      {
+        "item": "Abandon quest",
+        "proof": null
+      },
+      {
+        "item": "Main story quest advance",
+        "proof": null
+      },
+      {
+        "item": "Side quest complete",
+        "proof": null
+      },
+      {
+        "item": "Faction quest complete",
+        "proof": null
+      },
+      {
+        "item": "Town project contribution",
+        "proof": null
+      },
+      {
+        "item": "Town project complete",
+        "proof": null
+      }
+    ],
+    "name": "Quests",
+    "percent": 0,
+    "total": 10
+  },
+  {
+    "done": 0,
+    "items": [
+      {
+        "item": "Send chat message (zone, group, company, faction, say, shout)",
+        "proof": null
+      },
+      {
+        "item": "Receive chat message",
+        "proof": null
+      },
+      {
+        "item": "Add friend",
+        "proof": null
+      },
+      {
+        "item": "Accept / decline friend request",
+        "proof": null
+      },
+      {
+        "item": "Remove friend",
+        "proof": null
+      },
+      {
+        "item": "Block player",
+        "proof": null
+      },
+      {
+        "item": "Unblock player",
+        "proof": null
+      },
+      {
+        "item": "Report player",
+        "proof": null
+      },
+      {
+        "item": "Emote / gesture",
+        "proof": null
+      },
+      {
+        "item": "Link items into chat",
+        "proof": null
+      }
+    ],
+    "name": "Social / Chat",
+    "percent": 0,
+    "total": 10
+  },
+  {
+    "done": 0,
+    "items": [
+      {
+        "item": "Send group invite",
+        "proof": null
+      },
+      {
+        "item": "Accept / decline invite",
+        "proof": null
+      },
+      {
+        "item": "Leave group",
+        "proof": null
+      },
+      {
+        "item": "Kick from group",
+        "proof": null
+      },
+      {
+        "item": "Promote to leader",
+        "proof": null
+      },
+      {
+        "item": "Ready check send / respond",
+        "proof": null
+      },
+      {
+        "item": "Group loot rule change (roll, round robin, etc.)",
+        "proof": null
+      },
+      {
+        "item": "Loot roll (need / greed / pass)",
+        "proof": null
+      },
+      {
+        "item": "Mark target (skull, star, etc.)",
+        "proof": null
+      }
+    ],
+    "name": "Group & Party",
+    "percent": 0,
+    "total": 9
+  },
+  {
+    "done": 0,
+    "items": [
+      {
+        "item": "Equip instrument",
+        "proof": null
+      },
+      {
+        "item": "Play note / song",
+        "proof": null
+      },
+      {
+        "item": "Join music ensemble with another player",
+        "proof": null
+      }
+    ],
+    "name": "Music / Instruments",
+    "percent": 0,
+    "total": 3
+  },
+  {
+    "done": 0,
+    "items": [
+      {
+        "item": "Cast line",
+        "proof": null
+      },
+      {
+        "item": "Reel in (timing input)",
+        "proof": null
+      },
+      {
+        "item": "Catch fish (type / size)",
+        "proof": null
+      },
+      {
+        "item": "Use bait",
+        "proof": null
+      },
+      {
+        "item": "Fish escape / fail",
+        "proof": null
+      }
+    ],
+    "name": "Fishing",
+    "percent": 0,
+    "total": 5
+  },
+  {
+    "done": 0,
+    "items": [
+      {
+        "item": "Event quest accept / complete",
+        "proof": null
+      },
+      {
+        "item": "Event token earn",
+        "proof": null
+      },
+      {
+        "item": "Event vendor purchase",
+        "proof": null
+      },
+      {
+        "item": "Seasonal event objective tick",
+        "proof": null
+      },
+      {
+        "item": "Event boss spawn / participate / kill",
+        "proof": null
+      }
+    ],
+    "name": "Seasonal / Events",
+    "percent": 0,
+    "total": 5
+  },
+  {
+    "done": 0,
+    "items": [
+      {
+        "item": "Enter Catacombs (Activity Finder queue)",
+        "proof": null
+      },
+      {
+        "item": "Match found / accept",
+        "proof": null
+      },
+      {
+        "item": "Zone in to Catacombs instance",
+        "proof": null
+      },
+      {
+        "item": "Kill standard enemy (power-up drop)",
+        "proof": null
+      },
+      {
+        "item": "Pick up mode-specific power-up",
+        "proof": null
+      },
+      {
+        "item": "Boss encounter start / aggro",
+        "proof": null
+      },
+      {
+        "item": "Boss kill (difficulty scaling trigger)",
+        "proof": null
+      },
+      {
+        "item": "Post-boss difficulty increase applied",
+        "proof": null
+      },
+      {
+        "item": "Open extraction portal (after boss kill)",
+        "proof": null
+      },
+      {
+        "item": "Defend portal (wave survival)",
+        "proof": null
+      },
+      {
+        "item": "Successfully extract (exit portal)",
+        "proof": null
+      },
+      {
+        "item": "Fail / wipe (no extraction)",
+        "proof": null
+      },
+      {
+        "item": "Earn Sterlings (general currency drop)",
+        "proof": null
+      },
+      {
+        "item": "Earn Crowns (boss currency drop)",
+        "proof": null
+      },
+      {
+        "item": "Visit Catacombs Delver vendor (Tularest Abbey)",
+        "proof": null
+      },
+      {
+        "item": "Spend Sterlings / Crowns on gear reward",
+        "proof": null
+      },
+      {
+        "item": "Collect cursed resource (loot mechanic)",
+        "proof": null
+      },
+      {
+        "item": "Cleanse cursed loot (post-extraction)",
+        "proof": null
+      }
+    ],
+    "name": "Catacombs (New Game Mode)",
+    "percent": 0,
+    "total": 18
+  },
+  {
+    "done": 0,
+    "items": [
+      {
+        "item": "Inspect gear charm sockets",
+        "proof": null
+      },
+      {
+        "item": "Install charm (Gem socket)",
+        "proof": null
+      },
+      {
+        "item": "Install charm (Defensive socket)",
+        "proof": null
+      },
+      {
+        "item": "Install charm (Offensive socket)",
+        "proof": null
+      },
+      {
+        "item": "Install charm (Skill socket)",
+        "proof": null
+      },
+      {
+        "item": "Remove / swap charm",
+        "proof": null
+      },
+      {
+        "item": "Craft charm (endgame materials)",
+        "proof": null
+      },
+      {
+        "item": "Pick up pre-refined charm (world drop)",
+        "proof": null
+      }
+    ],
+    "name": "Perk Charms (New Gear Modding System)",
+    "percent": 0,
+    "total": 8
+  },
+  {
+    "done": 0,
+    "items": [
+      {
+        "item": "Equip 2-piece set (bonus trigger)",
+        "proof": null
+      },
+      {
+        "item": "Equip full set (max bonus trigger)",
+        "proof": null
+      },
+      {
+        "item": "Set bonus buff applied",
+        "proof": null
+      },
+      {
+        "item": "Set bonus lost (piece unequipped)",
+        "proof": null
+      },
+      {
+        "item": "View set bonus details in UI",
+        "proof": null
+      }
+    ],
+    "name": "Set Bonuses",
+    "percent": 0,
+    "total": 5
+  },
+  {
+    "done": 0,
+    "items": [
+      {
+        "item": "Earn Umbral Shards",
+        "proof": null
+      },
+      {
+        "item": "Spend Umbral Shards to upgrade GS 700+ item",
+        "proof": null
+      },
+      {
+        "item": "Hit Umbral Shard wallet cap (4,000)",
+        "proof": null
+      },
+      {
+        "item": "Weekly Umbral Shard limit reached",
+        "proof": null
+      },
+      {
+        "item": "Upgrade artifact gear score (700 → 800)",
+        "proof": null
+      },
+      {
+        "item": "Save attribute loadout with Gear Set",
+        "proof": null
+      },
+      {
+        "item": "Switch Gear Set (attributes + perks swap)",
+        "proof": null
+      }
+    ],
+    "name": "Season 10 Gear & Progression Changes",
+    "percent": 0,
+    "total": 7
+  },
+  {
+    "done": 0,
+    "items": [
+      {
+        "item": "Unlock mount (level 25 quest)",
+        "proof": null
+      },
+      {
+        "item": "Summon mount",
+        "proof": null
+      },
+      {
+        "item": "Dismiss mount",
+        "proof": null
+      },
+      {
+        "item": "Mount enters combat (auto-dismount)",
+        "proof": null
+      },
+      {
+        "item": "Sprint on mount (stamina drain)",
+        "proof": null
+      },
+      {
+        "item": "Mount stamina depleted (fallback to walk)",
+        "proof": null
+      },
+      {
+        "item": "Mount stamina regenerates",
+        "proof": null
+      },
+      {
+        "item": "Gain Riding Trade Skill XP (from use / quests)",
+        "proof": null
+      },
+      {
+        "item": "Riding Trade Skill level up",
+        "proof": null
+      },
+      {
+        "item": "Reach Riding Skill milestone (buff unlock)",
+        "proof": null
+      },
+      {
+        "item": "Complete Mount Quest (XP reward)",
+        "proof": null
+      },
+      {
+        "item": "Craft Mount Vittles (camp, 3x/day limit)",
+        "proof": null
+      },
+      {
+        "item": "Feed mount Mount Vittles (XP, daily cap hit)",
+        "proof": null
+      },
+      {
+        "item": "Equip mount saddle",
+        "proof": null
+      },
+      {
+        "item": "Equip mount shoes (speed / stamina boost)",
+        "proof": null
+      },
+      {
+        "item": "Equip mount straps (minor stat boost)",
+        "proof": null
+      },
+      {
+        "item": "Equip mount armor / cosmetic skin",
+        "proof": null
+      },
+      {
+        "item": "Dye mount armor",
+        "proof": null
+      },
+      {
+        "item": "Equip mount charm (milestone reward)",
+        "proof": null
+      },
+      {
+        "item": "Apply mount skin (Store / Season Pass)",
+        "proof": null
+      },
+      {
+        "item": "Change mount skin via wardrobe",
+        "proof": null
+      },
+      {
+        "item": "Equip mount attachment cosmetic",
+        "proof": null
+      }
+    ],
+    "name": "Mounts",
+    "percent": 0,
+    "total": 22
+  },
+  {
+    "done": 0,
+    "items": [
+      {
+        "item": "Unlock Heartrune slot (quest: Secrets of the Heartgem)",
+        "proof": null
+      },
+      {
+        "item": "Equip Heartrune",
+        "proof": null
+      },
+      {
+        "item": "Activate Heartrune ability (in combat)",
+        "proof": null
+      },
+      {
+        "item": "Heartrune cooldown starts / ends",
+        "proof": null
+      },
+      {
+        "item": "Craft Minor Heartrune",
+        "proof": null
+      },
+      {
+        "item": "Upgrade Heartrune (Minor → Major → Greater/Legendary)",
+        "proof": null
+      },
+      {
+        "item": "Select Heartrune variant (Brutal / Cunning / Stalwart)",
+        "proof": null
+      },
+      {
+        "item": "Heartrune perk proc (equipped perk triggers)",
+        "proof": null
+      },
+      {
+        "item": "Swap Heartrune between loadouts",
+        "proof": null
+      }
+    ],
+    "name": "Heartrune System",
+    "percent": 0,
+    "total": 9
+  },
+  {
+    "done": 0,
+    "items": [
+      {
+        "item": "Earn Gypsum (type-specific: Obsidian, Ruby, Sapphire, Amethyst, etc.)",
+        "proof": null
+      },
+      {
+        "item": "Hit daily Gypsum cap (per type)",
+        "proof": null
+      },
+      {
+        "item": "Open Gypsum Kiln",
+        "proof": null
+      },
+      {
+        "item": "Craft Gypsum Orb (from raw Gypsum)",
+        "proof": null
+      },
+      {
+        "item": "Craft Gypsum Cast (from Orbs, gear-slot specific)",
+        "proof": null
+      },
+      {
+        "item": "Open Gypsum Cast (gear drop + GS bump)",
+        "proof": null
+      },
+      {
+        "item": "Earn Gypsum from: OPR, Arena, Breach, Trade Skill Aptitude, Named Elite kills",
+        "proof": null
+      }
+    ],
+    "name": "Gypsum System",
+    "percent": 0,
+    "total": 7
+  },
+  {
+    "done": 0,
+    "items": [
+      {
+        "item": "Hit Trade Skill level 200 (unlock Aptitude)",
+        "proof": null
+      },
+      {
+        "item": "Earn Trade Skill Aptitude XP (post-200 overflow)",
+        "proof": null
+      },
+      {
+        "item": "Aptitude level up",
+        "proof": null
+      },
+      {
+        "item": "Claim Aptitude cache reward",
+        "proof": null
+      },
+      {
+        "item": "Open Aptitude cache (randomized loot)",
+        "proof": null
+      }
+    ],
+    "name": "Trade Skill Aptitude",
+    "percent": 0,
+    "total": 5
+  },
+  {
+    "done": 0,
+    "items": [
+      {
+        "item": "Check active weekly mutations (map icon)",
+        "proof": null
+      },
+      {
+        "item": "Queue for Mutated Expedition (Activity Finder)",
+        "proof": null
+      },
+      {
+        "item": "Enter Mutated Expedition (M1 / M2 / M3)",
+        "proof": null
+      },
+      {
+        "item": "Mutator elemental damage type applied to self",
+        "proof": null
+      },
+      {
+        "item": "Apply elemental resistance consumable / gem",
+        "proof": null
+      },
+      {
+        "item": "Complete expedition (Silver / Gold / Platinum rating)",
+        "proof": null
+      },
+      {
+        "item": "Earn Codex progress (per expedition)",
+        "proof": null
+      },
+      {
+        "item": "Unlock next mutation difficulty (Codex threshold)",
+        "proof": null
+      },
+      {
+        "item": "Weekly mutation reset (Tuesday 5AM)",
+        "proof": null
+      },
+      {
+        "item": "Earn Umbral Shards from mutation clear",
+        "proof": null
+      },
+      {
+        "item": "Earn mutation-exclusive loot drop",
+        "proof": null
+      }
+    ],
+    "name": "Mutated Expeditions",
+    "percent": 0,
+    "total": 11
+  },
+  {
+    "done": 0,
+    "items": [
+      {
+        "item": "Open Barbershop UI (at Stylemancer NPC)",
+        "proof": null
+      },
+      {
+        "item": "Change hairstyle",
+        "proof": null
+      },
+      {
+        "item": "Change hair color",
+        "proof": null
+      },
+      {
+        "item": "Change facial hair",
+        "proof": null
+      },
+      {
+        "item": "Change tattoo",
+        "proof": null
+      },
+      {
+        "item": "Change other facial features",
+        "proof": null
+      },
+      {
+        "item": "Spend Barbershop Token (confirm changes)",
+        "proof": null
+      },
+      {
+        "item": "Earn Barbershop Token (gameplay / Season Pass)",
+        "proof": null
+      },
+      {
+        "item": "Purchase Barbershop Token (Store)",
+        "proof": null
+      },
+      {
+        "item": "Cancel / preview without confirming",
+        "proof": null
+      }
+    ],
+    "name": "Barbershop",
+    "percent": 0,
+    "total": 10
+  },
+  {
+    "done": 0,
+    "items": [
+      {
+        "item": "Open Activity Finder (Solo Trials tab)",
+        "proof": null
+      },
+      {
+        "item": "Queue for Solo Trial",
+        "proof": null
+      },
+      {
+        "item": "Enter Solo Trial instance",
+        "proof": null
+      },
+      {
+        "item": "Boss encounter start",
+        "proof": null
+      },
+      {
+        "item": "Boss kill",
+        "proof": null
+      },
+      {
+        "item": "Solo Trial complete / reward",
+        "proof": null
+      },
+      {
+        "item": "Daily Solo Trial lockout triggered",
+        "proof": null
+      },
+      {
+        "item": "Fail / wipe (retry or exit)",
+        "proof": null
+      }
+    ],
+    "name": "Solo Trials",
+    "percent": 0,
+    "total": 8
+  },
+  {
+    "done": 0,
+    "items": [
+      {
+        "item": "Open Activity Finder UI",
+        "proof": null
+      },
+      {
+        "item": "Browse available activities",
+        "proof": null
+      },
+      {
+        "item": "Queue for activity (expedition, mutation, raid, OPR, arena, CTF, solo trial, catacombs)",
+        "proof": null
+      },
+      {
+        "item": "Match found notification",
+        "proof": null
+      },
+      {
+        "item": "Accept match",
+        "proof": null
+      },
+      {
+        "item": "Decline match (re-queue)",
+        "proof": null
+      },
+      {
+        "item": "Leave queue",
+        "proof": null
+      },
+      {
+        "item": "Activity role selection (DPS / Healer / Tank)",
+        "proof": null
+      },
+      {
+        "item": "Group pulled into instance from Activity Finder",
+        "proof": null
+      }
+    ],
+    "name": "Activity Finder (General)",
+    "percent": 0,
+    "total": 9
+  },
+  {
+    "done": 0,
+    "items": [
+      {
+        "item": "Enter water (wade)",
+        "proof": null
+      },
+      {
+        "item": "Swim (surface)",
+        "proof": null
+      },
+      {
+        "item": "Dive (submerged)",
+        "proof": null
+      },
+      {
+        "item": "Surface from dive",
+        "proof": null
+      },
+      {
+        "item": "Swim stamina drain",
+        "proof": null
+      },
+      {
+        "item": "Stamina depleted while swimming (speed reduction)",
+        "proof": null
+      },
+      {
+        "item": "Exit water",
+        "proof": null
+      }
+    ],
+    "name": "Swimming",
+    "percent": 0,
+    "total": 7
+  },
+  {
+    "done": 0,
+    "items": [
+      {
+        "item": "Earn Territory Standing XP in a settlement",
+        "proof": null
+      },
+      {
+        "item": "Territory Standing level up",
+        "proof": null
+      },
+      {
+        "item": "Select Territory Standing perk (on level up)",
+        "proof": null
+      },
+      {
+        "item": "Earn Faction reputation points",
+        "proof": null
+      },
+      {
+        "item": "Faction reputation rank up (rank title change)",
+        "proof": null
+      },
+      {
+        "item": "Unlock Faction vendor item (via reputation rank)",
+        "proof": null
+      },
+      {
+        "item": "Faction vendor stock refresh",
+        "proof": null
+      }
+    ],
+    "name": "Reputation Systems (Territory / Faction)",
+    "percent": 0,
+    "total": 7
+  },
+  {
+    "done": 0,
+    "items": [
+      {
+        "item": "Enter Cutlass Keys / The Cursed Mists PvP zone",
+        "proof": null
+      },
+      {
+        "item": "Kill named NPC enemy (Doubloon drop)",
+        "proof": null
+      },
+      {
+        "item": "Loot supply chest (green) in Cursed Mists",
+        "proof": null
+      },
+      {
+        "item": "Loot Elite chest (red) in Cursed Mists",
+        "proof": null
+      },
+      {
+        "item": "Open locked chest with Glittering Gold Key (500 Doubloons)",
+        "proof": null
+      },
+      {
+        "item": "Accept Cutlass Keys quest (35+ Doubloons reward)",
+        "proof": null
+      },
+      {
+        "item": "Complete Cutlass Keys quest (Doubloon reward)",
+        "proof": null
+      },
+      {
+        "item": "Kill player in PvP zone (Cursed Doubloon drop from corpse)",
+        "proof": null
+      },
+      {
+        "item": "Earn Cursed Doubloons (accumulating while inside PvP zone)",
+        "proof": null
+      },
+      {
+        "item": "Exit PvP zone alive (Cursed Doubloons → Mystic Doubloons conversion)",
+        "proof": null
+      },
+      {
+        "item": "Die inside PvP zone (Cursed Doubloons lost / dropped)",
+        "proof": null
+      },
+      {
+        "item": "Open Well of Fortune vendor UI",
+        "proof": null
+      },
+      {
+        "item": "Purchase gear (up to 710 GS) with Doubloons",
+        "proof": null
+      },
+      {
+        "item": "Purchase Goldcursed Coconut (PvP zone drop only — required for max GS gear)",
+        "proof": null
+      },
+      {
+        "item": "Use Goldcursed Coconut to upgrade gear to max GS",
+        "proof": null
+      },
+      {
+        "item": "Purchase Glittering Gold Key (weekly limit — unlocks locked chest in PvP zone)",
+        "proof": null
+      },
+      {
+        "item": "Purchase Goldcursed Epic Crate (daily limit — chance at 725 GS items)",
+        "proof": null
+      },
+      {
+        "item": "Open Goldcursed Epic Crate (loot roll)",
+        "proof": null
+      },
+      {
+        "item": "Purchase Gypsum Orbs from vendor (daily limit)",
+        "proof": null
+      },
+      {
+        "item": "Purchase Gold Touched Honing Stone (daily limit)",
+        "proof": null
+      },
+      {
+        "item": "Purchase Dark Matter (daily limit)",
+        "proof": null
+      },
+      {
+        "item": "Purchase trade skill consumable / meal (daily limit)",
+        "proof": null
+      },
+      {
+        "item": "Purchase crafting mod / material",
+        "proof": null
+      },
+      {
+        "item": "Purchase cosmetic item",
+        "proof": null
+      },
+      {
+        "item": "Hit daily purchase limit on a vendor item",
+        "proof": null
+      },
+      {
+        "item": "Hit weekly purchase limit on a vendor item (Glittering Gold Key)",
+        "proof": null
+      },
+      {
+        "item": "Vendor stock resets (daily / weekly)",
+        "proof": null
+      }
+    ],
+    "name": "Mystic Doubloons (Cursed Mists / Cutlass Keys)",
+    "percent": 0,
+    "total": 27
+  }
+]

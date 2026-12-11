@@ -1,0 +1,1377 @@
+{
+  "client_build": "1.400.6031.40375",
+  "counts": {
+    "captures": 607,
+    "classes": 7051,
+    "databases": 25,
+    "decoded_events": 61456196,
+    "decoded_ok": 61456196,
+    "decoded_sessions": 1366,
+    "needed": 25,
+    "sources": 66,
+    "systems": 36
+  },
+  "generated_at": "2026-12-11 15:10 -0400",
+  "levels": [
+    {
+      "id": "0",
+      "name": "Integridade da captura",
+      "proof": "arquivo completo, CRC, sem perdas, atividade e marcadores",
+      "status": "feito",
+      "tool": "gothic-capture verify"
+    },
+    {
+      "id": "1",
+      "name": "Transporte",
+      "proof": "datagrama + LZ4 + frames 100%, 0 sobra",
+      "status": "feito",
+      "tool": "gothic-capture scan/verify"
+    },
+    {
+      "id": "2",
+      "name": "Sequência",
+      "proof": "rel_seq contínuo por (direção, canal): 0 buracos, 0 duplicados; perdas/retransmissões contadas",
+      "status": "parcial",
+      "tool": "T-0003"
+    },
+    {
+      "id": "2.1",
+      "name": "Sequência cruzada entre lados",
+      "proof": "o que o cliente envia aparece confirmado (ack) pelo servidor",
+      "status": "falta",
+      "tool": "a fazer"
+    },
+    {
+      "id": "3",
+      "name": "Mensagem",
+      "proof": "todo stream corta exato (remontagem de chunks + corte)",
+      "status": "parcial",
+      "tool": "T-0003"
+    },
+    {
+      "id": "3.1",
+      "name": "Mensagem conferida com o cliente",
+      "proof": "nossas mensagens = mensagens que o cliente separou (fragments do coleta B, mesmo corpo em bytes)",
+      "status": "parcial",
+      "tool": "a fazer"
+    },
+    {
+      "id": "3.2",
+      "name": "Mensagem conferida com terceiro",
+      "proof": "bate com as 15 decodificações de outra ferramenta (N-0013)",
+      "status": "recurso",
+      "tool": "a fazer"
+    },
+    {
+      "id": "4",
+      "name": "Classe",
+      "proof": "type_idx resolvido no catálogo em X% das mensagens; desconhecidas listadas",
+      "status": "parcial",
+      "tool": "T-0003"
+    },
+    {
+      "id": "4.1",
+      "name": "Classe por componente e sistema",
+      "proof": "componente real ↔ fase (cérebro)",
+      "status": "parcial",
+      "tool": "brain.rs + atlas"
+    },
+    {
+      "id": "5",
+      "name": "Estrutura",
+      "proof": "ida e volta: decodificar e recodificar dá os mesmos bytes",
+      "status": "recurso",
+      "tool": "Fase 4"
+    },
+    {
+      "id": "5.1",
+      "name": "Consistência entre capturas",
+      "proof": "mesma classe = mesmo layout em todas as sessões",
+      "status": "falta",
+      "tool": "atlas"
+    },
+    {
+      "id": "6",
+      "name": "Significado do campo",
+      "proof": "duas fontes independentes concordam (captura + tabela do jogo / vídeo / marcador / executável)",
+      "status": "recurso",
+      "tool": "dossiês"
+    },
+    {
+      "id": "7",
+      "name": "Entidade e estado",
+      "proof": "interest_id/replication_index ligados a um objeto e seguidos no tempo",
+      "status": "falta",
+      "tool": "Fase 12"
+    },
+    {
+      "id": "8",
+      "name": "Fluxo (causa e efeito)",
+      "proof": "cliente pede A → servidor responde B em todas as capturas que têm A",
+      "status": "recurso",
+      "tool": "atlas + replay"
+    },
+    {
+      "id": "9",
+      "name": "Regra do servidor",
+      "proof": "fórmula/validação prevê o valor que o servidor mandou, testada no corpus",
+      "status": "falta",
+      "tool": "fases 13-15"
+    },
+    {
+      "id": "10",
+      "name": "Geração",
+      "proof": "nosso servidor responde igual ao original no oráculo de replay",
+      "status": "recurso",
+      "tool": "gothic-replay"
+    }
+  ],
+  "now": {
+    "blockers": [],
+    "doing": "Auditoria de criaturas, missões, coleta e chat; testes no jogo.",
+    "headline": "Servidor no ar com mundo, combate, encontros e duelo ligados; ferramentas de teste e visualização prontas.",
+    "last_done": [
+      "Mundo: terreno e colisão gerados para as 49 regiões do mundo aberto e para as expedições.",
+      "Mundo: patrulhas das criaturas e encontros ligados no servidor.",
+      "Social: convite de duelo ligado no servidor.",
+      "Combate: golpes das criaturas e habilidades auditados contra as capturas.",
+      "Testes: 4036 testes do servidor passam; 13 dependem de capturas que faltam.",
+      "Ferramentas: painel de administração, visualizador 3D, visor de capturas e janela Start GS documentados.",
+      "Ferramentas: testador automático de missões da história principal.",
+      "Criaturas: o estudo do comportamento passa a considerar quando a criatura está correndo.",
+      "Mundo: o servidor passa a carregar habilidades, loja e criaturas.",
+      "Plataforma: o servidor e o jogo já rodam em Linux, testados com o personagem andando no mundo.",
+      "Mundo: o personagem entra com a aparência criada e volta onde parou.",
+      "Mundo: o personagem já anda no jogo.",
+      "Mundo: a conexão ficou estável no jogo e o personagem entra de novo depois de sair."
+    ],
+    "next": "Testes no jogo com o dono e carga com muitos jogadores.",
+    "updated": "2026-12-11 15:00 -0400"
+  },
+  "phases": [
+    {
+      "brain": {
+        "components": null,
+        "datasheets": [],
+        "documented_in": null,
+        "re": [],
+        "research_card": null,
+        "sources": []
+      },
+      "depends": [],
+      "goal": "Regras, STATE/JOURNAL, ADRs, git local, site público com scanner de segredos e checagem de estrutura.",
+      "items": [
+        "RULES.md + ADRs",
+        "STATE/JOURNAL à prova de queda",
+        "gothic-catalog (catálogo, scan, check)",
+        "site público + publish automático",
+        "teste de retomada após interrupção"
+      ],
+      "name": "Fundação e memória",
+      "percent": 100,
+      "phase": 0,
+      "status": "concluída",
+      "task": "T-0000"
+    },
+    {
+      "brain": {
+        "components": null,
+        "datasheets": [],
+        "documented_in": null,
+        "re": [],
+        "research_card": null,
+        "sources": []
+      },
+      "depends": [
+        0
+      ],
+      "goal": "Inventário de toda a biblioteca de referência: 53 fontes, 25 bancos/conjuntos de dados, painéis admin e ferramentas.",
+      "items": [
+        "53 fontes anotadas",
+        "25 bancos (SQL, datasheets, xlsx, listings)"
+      ],
+      "name": "Catálogo das fontes e bancos",
+      "percent": 100,
+      "phase": 1,
+      "status": "concluída",
+      "task": "T-0001"
+    },
+    {
+      "brain": {
+        "components": null,
+        "datasheets": [],
+        "documented_in": null,
+        "re": [],
+        "research_card": null,
+        "sources": []
+      },
+      "depends": [
+        1
+      ],
+      "goal": "Extrair todas as capturas, ler os 3 programas a 100% e converter tudo para o formato próprio GCAP v2.",
+      "items": [
+        "extração de todas as capturas, 0 erros",
+        "decoder até frames do carrier: 100% nos 3 coletaes",
+        "correção da regra rel_seq (sobra eliminada)",
+        "formato próprio GCAP v2 (CRC, append-only, resistente a queda)",
+        "conversão de todas as sessões para GCAP v2",
+        "teste de regressão do corpus (verify) e oráculo de replay"
+      ],
+      "name": "Capturas: extração, leitura e GCAP v2",
+      "percent": 100,
+      "phase": 2,
+      "status": "concluída",
+      "task": "T-0002"
+    },
+    {
+      "brain": {
+        "captures": [
+          "todas as sessões (corpus inteiro)"
+        ],
+        "classes_total": 0,
+        "components": [],
+        "components_seen": 0,
+        "datasheets": [],
+        "documented_in": null,
+        "owner": {
+          "exec": "executor (extração e testes)",
+          "plan": "arquiteto (planejamento e RE)"
+        },
+        "re": [],
+        "research_card": null,
+        "sources": [],
+        "when": "agora (próxima fase)"
+      },
+      "depends": [
+        2
+      ],
+      "goal": "Remontar mensagens por canal (chunks + rel_seq) e ler o envelope AZ-Reflect até o type_idx.",
+      "items": [
+        "remontagem por canal",
+        "envelope AZ-Reflect",
+        "bundles (type_idx 8)",
+        "% de mensagens com classe conhecida por sessão"
+      ],
+      "name": "Camada de mensagens",
+      "percent": 100,
+      "phase": 3,
+      "status": "concluída",
+      "task": "T-0024"
+    },
+    {
+      "brain": {
+        "captures": [
+          "todas as sessões — o atlas liga cada classe às atividades onde aparece"
+        ],
+        "classes_total": 158,
+        "components": [
+          {
+            "classes": 69,
+            "name": "Player",
+            "seen_messages": 465980,
+            "seen_sessions": 1271
+          },
+          {
+            "classes": 11,
+            "name": "GameMode",
+            "seen_messages": 153334,
+            "seen_sessions": 217
+          },
+          {
+            "classes": 65,
+            "name": "GameModeParticipant",
+            "seen_messages": 42917,
+            "seen_sessions": 988
+          },
+          {
+            "classes": 6,
+            "name": "Aoi",
+            "seen_messages": null,
+            "seen_sessions": null
+          },
+          {
+            "classes": 7,
+            "name": "Character",
+            "seen_messages": 18158,
+            "seen_sessions": 807
+          }
+        ],
+        "components_seen": 4,
+        "datasheets": [],
+        "documented_in": null,
+        "owner": {
+          "exec": "executor (extração e testes)",
+          "plan": "arquiteto (planejamento e RE)"
+        },
+        "re": [],
+        "research_card": null,
+        "sources": [],
+        "when": "depois da Fase 3"
+      },
+      "depends": [
+        3
+      ],
+      "goal": "Ligar cada tipo de mensagem aos sistemas do jogo e descrever o formato das classes prioritárias.",
+      "items": [
+        "ambiente de análise: 3463 classes mapeadas + 10 classes de login/mundo descritas — feito",
+        "mapa type_idx → sistema — feito",
+        "formato das classes de login/mundo/movimento",
+        "layout de campos com prova",
+        "página Pacotes com status por classe — feito"
+      ],
+      "name": "Catálogo de pacotes por sistema",
+      "percent": 30,
+      "phase": 4,
+      "status": "em andamento",
+      "task": "T-0007"
+    },
+    {
+      "brain": {
+        "captures": [
+          "comparar com os 3 coletaes (mesmos eventos)"
+        ],
+        "classes_total": 0,
+        "components": [],
+        "components_seen": 0,
+        "datasheets": [],
+        "documented_in": null,
+        "owner": {
+          "exec": "executor (extração e testes)",
+          "plan": "arquiteto (planejamento e RE)"
+        },
+        "re": [],
+        "research_card": null,
+        "sources": [],
+        "when": "depois da Fase 4"
+      },
+      "depends": [
+        2,
+        4
+      ],
+      "goal": "Gravador próprio em GCAP v2 ao vivo: datagramas, frames, HTTP, marcadores, estado do cliente.",
+      "items": [
+        "hooks equivalentes aos 3 coletaes",
+        "gravação GCAP v2 append-only",
+        "marcadores por hotkey/nota",
+        "estado do cliente (posição, vitais)"
+      ],
+      "name": "Gothic Capture (coleta próprio)",
+      "percent": 0,
+      "phase": 5,
+      "status": "pendente",
+      "task": null
+    },
+    {
+      "brain": {
+        "captures": [
+          "sessões 'Login & world entry'",
+          "pares HTTP gravados pelo coleta A"
+        ],
+        "classes_total": 37,
+        "components": [
+          {
+            "classes": 29,
+            "name": "Entitlement",
+            "seen_messages": 10950,
+            "seen_sessions": 971
+          },
+          {
+            "classes": 8,
+            "name": "ServerTransfer",
+            "seen_messages": null,
+            "seen_sessions": null
+          }
+        ],
+        "components_seen": 1,
+        "datasheets": [],
+        "documented_in": null,
+        "owner": {
+          "exec": "executor (extração e testes)",
+          "plan": "arquiteto (planejamento e RE)"
+        },
+        "re": [],
+        "research_card": null,
+        "sources": [],
+        "when": "depois da Fase 3 (em paralelo à 4)"
+      },
+      "depends": [
+        4
+      ],
+      "goal": "Autenticação por usuário e senha, sem API/licença de terceiros; fluxo HTTP que o cliente espera.",
+      "items": [
+        "fluxo HTTP de login — feito",
+        "contas com argon2id — feito",
+        "sessão própria — feito",
+        "teste com o cliente real"
+      ],
+      "name": "Login próprio",
+      "percent": 90,
+      "phase": 6,
+      "status": "em andamento",
+      "task": "T-0028"
+    },
+    {
+      "brain": {
+        "captures": [
+          "todas as sessões (camada de transporte)"
+        ],
+        "classes_total": 14,
+        "components": [
+          {
+            "classes": 6,
+            "name": "Aoi",
+            "seen_messages": null,
+            "seen_sessions": null
+          },
+          {
+            "classes": 8,
+            "name": "HubLocalCache",
+            "seen_messages": null,
+            "seen_sessions": null
+          }
+        ],
+        "components_seen": 0,
+        "datasheets": [],
+        "documented_in": null,
+        "owner": {
+          "exec": "executor (extração e testes)",
+          "plan": "arquiteto (planejamento e RE)"
+        },
+        "re": [],
+        "research_card": null,
+        "sources": [],
+        "when": "depois da Fase 3"
+      },
+      "depends": [
+        3,
+        6
+      ],
+      "goal": "UDP + DTLS + carrier do lado servidor: handshake, ACK, reliable, chunks, LZ4.",
+      "items": [
+        "conexão criptografada com certificado próprio — feito em teste local",
+        "pacotes de rede do servidor — feito",
+        "validação byte a byte contra capturas"
+      ],
+      "name": "Transporte do servidor",
+      "percent": 90,
+      "phase": 7,
+      "status": "em andamento",
+      "task": "T-0030"
+    },
+    {
+      "brain": {
+        "captures": [
+          "sessões 'Login & world entry' (sequência exata de entrada)"
+        ],
+        "classes_total": 89,
+        "components": [
+          {
+            "classes": 69,
+            "name": "Player",
+            "seen_messages": 465980,
+            "seen_sessions": 1271
+          },
+          {
+            "classes": 7,
+            "name": "Character",
+            "seen_messages": 18158,
+            "seen_sessions": 807
+          },
+          {
+            "classes": 6,
+            "name": "Aoi",
+            "seen_messages": null,
+            "seen_sessions": null
+          },
+          {
+            "classes": 5,
+            "name": "PlayerAppearance",
+            "seen_messages": 34604,
+            "seen_sessions": 1116
+          },
+          {
+            "classes": 2,
+            "name": "Interest",
+            "seen_messages": null,
+            "seen_sessions": null
+          }
+        ],
+        "components_seen": 3,
+        "datasheets": [],
+        "documented_in": null,
+        "owner": {
+          "exec": "executor (extração e testes)",
+          "plan": "arquiteto (planejamento e RE)"
+        },
+        "re": [],
+        "research_card": null,
+        "sources": [],
+        "when": "depois das Fases 6 e 7"
+      },
+      "depends": [
+        7
+      ],
+      "goal": "Cliente real entra no mundo em localhost, sem terceiros: spawn e replicação inicial mínima.",
+      "items": [
+        "seleção de personagem",
+        "sequência de entrada no mundo — feita em teste",
+        "replicação inicial",
+        "teste com cliente real"
+      ],
+      "name": "Primeira conexão",
+      "percent": 100,
+      "phase": 8,
+      "status": "concluída",
+      "task": "T-0032"
+    },
+    {
+      "brain": {
+        "captures": [
+          "qualquer sessão que altere inventário/progresso"
+        ],
+        "classes_total": 78,
+        "components": [
+          {
+            "classes": 20,
+            "name": "GlobalStorage",
+            "seen_messages": 358865,
+            "seen_sessions": 1340
+          },
+          {
+            "classes": 13,
+            "name": "Inventories",
+            "seen_messages": 1029,
+            "seen_sessions": 371
+          },
+          {
+            "classes": 12,
+            "name": "Container",
+            "seen_messages": 74327,
+            "seen_sessions": 1291
+          },
+          {
+            "classes": 33,
+            "name": "Paperdoll",
+            "seen_messages": 937721,
+            "seen_sessions": 1347
+          }
+        ],
+        "components_seen": 4,
+        "datasheets": [],
+        "documented_in": null,
+        "owner": {
+          "exec": "executor (extração e testes)",
+          "plan": "arquiteto (planejamento e RE)"
+        },
+        "re": [],
+        "research_card": null,
+        "sources": [],
+        "when": "junto com a Fase 8"
+      },
+      "depends": [
+        6
+      ],
+      "goal": "Schema do zero: contas, personagens, inventário, progresso; migrações e backups.",
+      "items": [
+        "schema de contas/personagens",
+        "inventário e itens",
+        "migrações versionadas",
+        "backup/restauração"
+      ],
+      "name": "Banco de dados próprio",
+      "percent": 0,
+      "phase": 9,
+      "status": "pendente",
+      "task": null
+    },
+    {
+      "brain": {
+        "captures": [
+          "todas (visualizador)"
+        ],
+        "classes_total": 60,
+        "components": [
+          {
+            "classes": 12,
+            "name": "GameMaster",
+            "seen_messages": 1,
+            "seen_sessions": 1
+          },
+          {
+            "classes": 20,
+            "name": "Debug",
+            "seen_messages": null,
+            "seen_sessions": null
+          },
+          {
+            "classes": 28,
+            "name": "LocalPlayerDebug",
+            "seen_messages": 1,
+            "seen_sessions": 1
+          }
+        ],
+        "components_seen": 2,
+        "datasheets": [],
+        "documented_in": null,
+        "owner": {
+          "exec": "executor (extração e testes)",
+          "plan": "arquiteto (planejamento e RE)"
+        },
+        "re": [],
+        "research_card": null,
+        "sources": [],
+        "when": "contínuo"
+      },
+      "depends": [
+        8,
+        9
+      ],
+      "goal": "Login de admin, monitor do servidor, contas, visualizador de capturas e pacotes ao vivo, auditoria.",
+      "items": [
+        "login admin só em loopback (argon2id, bloqueio, auditoria) — feito",
+        "visualizador de capturas: Report + Ledger com linha do tempo — feito",
+        "telas Replay e Saúde (testes, verify, log de erros) — feito",
+        "aba Capturas: demanda de captura por prioridade — feito",
+        "monitor do servidor (jogadores, CPU, pacotes)",
+        "gestão de contas",
+        "classes/mensagens no Ledger (após Fase 3)"
+      ],
+      "name": "Painel admin 127.0.0.x",
+      "percent": 75,
+      "phase": 10,
+      "status": "em andamento",
+      "task": null
+    },
+    {
+      "brain": {
+        "captures": [
+          "sessões de quest e de loot"
+        ],
+        "classes_total": 71,
+        "components": [
+          {
+            "classes": 1,
+            "name": "ItemGeneration",
+            "seen_messages": 3362,
+            "seen_sessions": 63
+          },
+          {
+            "classes": 21,
+            "name": "LootTracker",
+            "seen_messages": 65280,
+            "seen_sessions": 1192
+          },
+          {
+            "classes": 35,
+            "name": "Objectives",
+            "seen_messages": 122321,
+            "seen_sessions": 1363
+          },
+          {
+            "classes": 14,
+            "name": "Crafting",
+            "seen_messages": 5830,
+            "seen_sessions": 387
+          }
+        ],
+        "components_seen": 4,
+        "datasheets": [],
+        "documented_in": null,
+        "owner": {
+          "exec": "executor (extração e testes)",
+          "plan": "arquiteto (planejamento e RE)"
+        },
+        "re": [],
+        "research_card": null,
+        "sources": [],
+        "when": "depois da Fase 8"
+      },
+      "depends": [
+        1
+      ],
+      "goal": "Pipeline dos datasheets (itens, loot, receitas, quests, criaturas) carregados no servidor.",
+      "items": [
+        "importador de datasheets",
+        "itens e loot",
+        "receitas",
+        "quests e objetivos"
+      ],
+      "name": "Conteúdo do jogo",
+      "percent": 35,
+      "phase": 11,
+      "status": "em andamento",
+      "task": null
+    },
+    {
+      "brain": {
+        "captures": [
+          "sessão de criaturas (comportamento de mobs)",
+          "dungeons e expedições"
+        ],
+        "classes_total": 59,
+        "components": [
+          {
+            "classes": 11,
+            "name": "Spawner",
+            "seen_messages": 4275,
+            "seen_sessions": 235
+          },
+          {
+            "classes": 8,
+            "name": "AreaSpawner",
+            "seen_messages": null,
+            "seen_sessions": null
+          },
+          {
+            "classes": 1,
+            "name": "PointSpawner",
+            "seen_messages": null,
+            "seen_sessions": null
+          },
+          {
+            "classes": 4,
+            "name": "AIManager",
+            "seen_messages": null,
+            "seen_sessions": null
+          },
+          {
+            "classes": 12,
+            "name": "BehaviorTree",
+            "seen_messages": null,
+            "seen_sessions": null
+          },
+          {
+            "classes": 10,
+            "name": "Pathing",
+            "seen_messages": null,
+            "seen_sessions": null
+          },
+          {
+            "classes": 4,
+            "name": "Perception",
+            "seen_messages": null,
+            "seen_sessions": null
+          },
+          {
+            "classes": 6,
+            "name": "AITargetSelector",
+            "seen_messages": null,
+            "seen_sessions": null
+          },
+          {
+            "classes": 3,
+            "name": "Encounter",
+            "seen_messages": 83046,
+            "seen_sessions": 682
+          }
+        ],
+        "components_seen": 2,
+        "datasheets": [],
+        "documented_in": null,
+        "owner": {
+          "exec": "executor (extração e testes)",
+          "plan": "arquiteto (planejamento e RE)"
+        },
+        "re": [],
+        "research_card": null,
+        "sources": [],
+        "when": "depois da Fase 8"
+      },
+      "depends": [
+        8,
+        11
+      ],
+      "goal": "Replicação de entidades, área de interesse, criaturas/NPCs, spawns e colisão.",
+      "items": [
+        "replicação/AOI",
+        "spawns de criaturas",
+        "colisão e terreno",
+        "NPCs"
+      ],
+      "name": "Mundo e entidades",
+      "percent": 60,
+      "phase": 12,
+      "status": "em andamento",
+      "task": null
+    },
+    {
+      "brain": {
+        "captures": [
+          "toda sessão com movimento (todas) — posição e tempo"
+        ],
+        "classes_total": 51,
+        "components": [
+          {
+            "classes": 7,
+            "name": "InstancedSlayerScript",
+            "seen_messages": 34658,
+            "seen_sessions": 1117
+          },
+          {
+            "classes": 7,
+            "name": "SlopeSlider",
+            "seen_messages": null,
+            "seen_sessions": null
+          },
+          {
+            "classes": 2,
+            "name": "Traversal",
+            "seen_messages": 723,
+            "seen_sessions": 591
+          },
+          {
+            "classes": 23,
+            "name": "Mount",
+            "seen_messages": 3704489,
+            "seen_sessions": 1256
+          },
+          {
+            "classes": 7,
+            "name": "Charge",
+            "seen_messages": 125123,
+            "seen_sessions": 992
+          },
+          {
+            "classes": 5,
+            "name": "Stamina",
+            "seen_messages": 5106594,
+            "seen_sessions": 1184
+          }
+        ],
+        "components_seen": 5,
+        "datasheets": [],
+        "documented_in": null,
+        "owner": {
+          "exec": "executor (extração e testes)",
+          "plan": "arquiteto (planejamento e RE)"
+        },
+        "re": [],
+        "research_card": null,
+        "sources": [],
+        "when": "depois da Fase 12"
+      },
+      "depends": [
+        12
+      ],
+      "goal": "Movimento e ações simulados no servidor; cliente só pede. Hot path otimizado (C via FFI só se o benchmark provar).",
+      "items": [
+        "simulação de movimento no servidor",
+        "rolamento/esquiva/lança",
+        "validação de velocidade/posição",
+        "benchmark de desempenho"
+      ],
+      "name": "SlayerScript (movimento autoritativo)",
+      "percent": 45,
+      "phase": 13,
+      "status": "em andamento",
+      "task": null
+    },
+    {
+      "brain": {
+        "captures": [
+          "sessões 'Combat'",
+          "dungeons/expedições",
+          "sessão de mobs",
+          "qualquer outra que tenha dano (o atlas mostra)"
+        ],
+        "classes_total": 109,
+        "components": [
+          {
+            "classes": 34,
+            "name": "Vitals",
+            "seen_messages": 8388982,
+            "seen_sessions": 1329
+          },
+          {
+            "classes": 5,
+            "name": "DamageReceiver",
+            "seen_messages": 765186,
+            "seen_sessions": 1323
+          },
+          {
+            "classes": 10,
+            "name": "Ability",
+            "seen_messages": 579583,
+            "seen_sessions": 1193
+          },
+          {
+            "classes": 1,
+            "name": "AbilityInstanceTracking",
+            "seen_messages": 18038,
+            "seen_sessions": 73
+          },
+          {
+            "classes": 17,
+            "name": "StatusEffects",
+            "seen_messages": 4900460,
+            "seen_sessions": 1344
+          },
+          {
+            "classes": 1,
+            "name": "CombatStatus",
+            "seen_messages": 864782,
+            "seen_sessions": 930
+          },
+          {
+            "classes": 3,
+            "name": "CombatText",
+            "seen_messages": null,
+            "seen_sessions": null
+          },
+          {
+            "classes": 7,
+            "name": "Stimulus",
+            "seen_messages": null,
+            "seen_sessions": null
+          },
+          {
+            "classes": 3,
+            "name": "Spell",
+            "seen_messages": 205103,
+            "seen_sessions": 726
+          },
+          {
+            "classes": 2,
+            "name": "AutoSpell",
+            "seen_messages": 1829,
+            "seen_sessions": 63
+          },
+          {
+            "classes": 7,
+            "name": "Mana",
+            "seen_messages": 1557067,
+            "seen_sessions": 979
+          },
+          {
+            "classes": 5,
+            "name": "Stamina",
+            "seen_messages": 5106594,
+            "seen_sessions": 1184
+          },
+          {
+            "classes": 7,
+            "name": "CooldownTimers",
+            "seen_messages": 169540,
+            "seen_sessions": 1093
+          },
+          {
+            "classes": 1,
+            "name": "HitVolume",
+            "seen_messages": null,
+            "seen_sessions": null
+          },
+          {
+            "classes": 1,
+            "name": "OffenseCollision",
+            "seen_messages": 24448,
+            "seen_sessions": 46
+          },
+          {
+            "classes": 5,
+            "name": "ProjectileSpawner",
+            "seen_messages": 17915,
+            "seen_sessions": 110
+          }
+        ],
+        "components_seen": 13,
+        "datasheets": [],
+        "documented_in": null,
+        "owner": {
+          "exec": "executor (extração e testes)",
+          "plan": "arquiteto (planejamento e RE)"
+        },
+        "re": [],
+        "research_card": null,
+        "sources": [],
+        "when": "pesquisa a partir da Fase 4; implementação depois da 12"
+      },
+      "depends": [
+        13,
+        11
+      ],
+      "goal": "Fórmula de dano, habilidades de armas, perks, status e ameaça. Alimentada pelos datasheets do jogo + sessões de captura de combate (gabarito) + formato das mensagens; planilhas da comunidade só como hipótese medida no corpus.",
+      "items": [
+        "fórmula de dano",
+        "habilidades por arma",
+        "perks",
+        "status/buffs/debuffs"
+      ],
+      "name": "Combate",
+      "percent": 40,
+      "phase": 14,
+      "status": "em andamento",
+      "task": "T-0008"
+    },
+    {
+      "brain": {
+        "captures": [
+          "sessões 'Gathering'",
+          "sessões de pesca",
+          "sessões de housing (SPQ)",
+          "listagens do trading post"
+        ],
+        "classes_total": 179,
+        "components": [
+          {
+            "classes": 6,
+            "name": "Gathering",
+            "seen_messages": 65402,
+            "seen_sessions": 805
+          },
+          {
+            "classes": 5,
+            "name": "GatherableController",
+            "seen_messages": 836082,
+            "seen_sessions": 1324
+          },
+          {
+            "classes": 14,
+            "name": "Crafting",
+            "seen_messages": 5830,
+            "seen_sessions": 387
+          },
+          {
+            "classes": 1,
+            "name": "PrefabRefinery",
+            "seen_messages": null,
+            "seen_sessions": null
+          },
+          {
+            "classes": 17,
+            "name": "Fishing",
+            "seen_messages": 11670,
+            "seen_sessions": 222
+          },
+          {
+            "classes": 1,
+            "name": "TradingPost",
+            "seen_messages": 6049,
+            "seen_sessions": 574
+          },
+          {
+            "classes": 2,
+            "name": "CurrencyConversion",
+            "seen_messages": null,
+            "seen_sessions": null
+          },
+          {
+            "classes": 4,
+            "name": "Currency",
+            "seen_messages": 18101,
+            "seen_sessions": 1288
+          },
+          {
+            "classes": 49,
+            "name": "PlayerHousing",
+            "seen_messages": 13362,
+            "seen_sessions": 977
+          },
+          {
+            "classes": 26,
+            "name": "HousingPlot",
+            "seen_messages": 5,
+            "seen_sessions": 5
+          },
+          {
+            "classes": 8,
+            "name": "HouseData",
+            "seen_messages": 10016,
+            "seen_sessions": 434
+          },
+          {
+            "classes": 6,
+            "name": "Progression",
+            "seen_messages": 57345,
+            "seen_sessions": 1135
+          },
+          {
+            "classes": 10,
+            "name": "ProgressionPoint",
+            "seen_messages": 13816,
+            "seen_sessions": 1091
+          },
+          {
+            "classes": 15,
+            "name": "CategoricalProgression",
+            "seen_messages": 62074,
+            "seen_sessions": 1259
+          },
+          {
+            "classes": 8,
+            "name": "ItemRepair",
+            "seen_messages": 93,
+            "seen_sessions": 18
+          },
+          {
+            "classes": 7,
+            "name": "Camping",
+            "seen_messages": 5128,
+            "seen_sessions": 625
+          }
+        ],
+        "components_seen": 14,
+        "datasheets": [],
+        "documented_in": null,
+        "owner": {
+          "exec": "executor (extração e testes)",
+          "plan": "arquiteto (planejamento e RE)"
+        },
+        "re": [],
+        "research_card": null,
+        "sources": [],
+        "when": "depois da Fase 11"
+      },
+      "depends": [
+        12,
+        11
+      ],
+      "goal": "Coleta, refino, craft, inventário, trading post, housing, pesca e progressão.",
+      "items": [
+        "coleta",
+        "refino e craft",
+        "trading post",
+        "housing",
+        "progressão"
+      ],
+      "name": "Sistemas de jogo",
+      "percent": 25,
+      "phase": 15,
+      "status": "em andamento",
+      "task": null
+    },
+    {
+      "brain": {
+        "captures": [
+          "sessões 'Companies'"
+        ],
+        "classes_total": 335,
+        "components": [
+          {
+            "classes": 22,
+            "name": "Chat",
+            "seen_messages": 35191,
+            "seen_sessions": 1319
+          },
+          {
+            "classes": 114,
+            "name": "Groups",
+            "seen_messages": 31632,
+            "seen_sessions": 1052
+          },
+          {
+            "classes": 71,
+            "name": "Guilds",
+            "seen_messages": 219170,
+            "seen_sessions": 1114
+          },
+          {
+            "classes": 89,
+            "name": "Social",
+            "seen_messages": 191349,
+            "seen_sessions": 1317
+          },
+          {
+            "classes": 17,
+            "name": "Faction",
+            "seen_messages": 48960,
+            "seen_sessions": 1165
+          },
+          {
+            "classes": 6,
+            "name": "PlayerGenericInvite",
+            "seen_messages": 5345,
+            "seen_sessions": 246
+          },
+          {
+            "classes": 2,
+            "name": "WhisperPlayer",
+            "seen_messages": 586,
+            "seen_sessions": 103
+          },
+          {
+            "classes": 14,
+            "name": "VoiceChat",
+            "seen_messages": 25040,
+            "seen_sessions": 935
+          }
+        ],
+        "components_seen": 8,
+        "datasheets": [],
+        "documented_in": null,
+        "owner": {
+          "exec": "executor (extração e testes)",
+          "plan": "arquiteto (planejamento e RE)"
+        },
+        "re": [],
+        "research_card": null,
+        "sources": [],
+        "when": "depois da Fase 8"
+      },
+      "depends": [
+        8,
+        9
+      ],
+      "goal": "Chat, grupo, companhia, facção e reputação.",
+      "items": [
+        "chat",
+        "grupo",
+        "companhia",
+        "facção"
+      ],
+      "name": "Social",
+      "percent": 10,
+      "phase": 16,
+      "status": "em andamento",
+      "task": null
+    },
+    {
+      "brain": {
+        "captures": [
+          "sessão de territórios",
+          "dungeons/expedições",
+          "raids"
+        ],
+        "classes_total": 113,
+        "components": [
+          {
+            "classes": 3,
+            "name": "Territory",
+            "seen_messages": null,
+            "seen_sessions": null
+          },
+          {
+            "classes": 59,
+            "name": "TerritoryInteractor",
+            "seen_messages": 1555,
+            "seen_sessions": 29
+          },
+          {
+            "classes": 3,
+            "name": "SiegeWarfare",
+            "seen_messages": null,
+            "seen_sessions": null
+          },
+          {
+            "classes": 5,
+            "name": "WarData",
+            "seen_messages": 4264,
+            "seen_sessions": 1003
+          },
+          {
+            "classes": 3,
+            "name": "Warboard",
+            "seen_messages": 7610,
+            "seen_sessions": 28
+          },
+          {
+            "classes": 12,
+            "name": "PlayerArena",
+            "seen_messages": 10222,
+            "seen_sessions": 971
+          },
+          {
+            "classes": 2,
+            "name": "Arena",
+            "seen_messages": null,
+            "seen_sessions": null
+          },
+          {
+            "classes": 2,
+            "name": "Invasion",
+            "seen_messages": null,
+            "seen_sessions": null
+          },
+          {
+            "classes": 6,
+            "name": "InvasionObjective",
+            "seen_messages": 2,
+            "seen_sessions": 2
+          },
+          {
+            "classes": 10,
+            "name": "CapturePoint",
+            "seen_messages": 46757,
+            "seen_sessions": 217
+          },
+          {
+            "classes": 4,
+            "name": "RaidSetup",
+            "seen_messages": null,
+            "seen_sessions": null
+          },
+          {
+            "classes": 4,
+            "name": "GameModeMutationScheduler",
+            "seen_messages": 3858,
+            "seen_sessions": 970
+          }
+        ],
+        "components_seen": 7,
+        "datasheets": [],
+        "documented_in": null,
+        "owner": {
+          "exec": "executor (extração e testes)",
+          "plan": "arquiteto (planejamento e RE)"
+        },
+        "re": [],
+        "research_card": null,
+        "sources": [],
+        "when": "depois das Fases 14 e 16"
+      },
+      "depends": [
+        14,
+        15,
+        16
+      ],
+      "goal": "Guerras, territórios, arenas, expedições e raids.",
+      "items": [
+        "territórios",
+        "guerras",
+        "arenas",
+        "expedições/raids"
+      ],
+      "name": "PvP, territórios e conteúdo em grupo",
+      "percent": 0,
+      "phase": 17,
+      "status": "pendente",
+      "task": null
+    },
+    {
+      "brain": {
+        "captures": [
+          "replay de todas as sessões contra o nosso servidor"
+        ],
+        "classes_total": 0,
+        "components": [],
+        "components_seen": 0,
+        "datasheets": [],
+        "documented_in": null,
+        "owner": {
+          "exec": "executor (extração e testes)",
+          "plan": "arquiteto (planejamento e RE)"
+        },
+        "re": [],
+        "research_card": null,
+        "sources": [],
+        "when": "final"
+      },
+      "depends": [
+        10,
+        17
+      ],
+      "goal": "Segurança, validações, desempenho, observabilidade e deploy na VPS.",
+      "items": [
+        "auditoria de segurança",
+        "testes de carga",
+        "deploy VPS",
+        "backups e monitoramento"
+      ],
+      "name": "Endurecimento e VPS",
+      "percent": 0,
+      "phase": 18,
+      "status": "pendente",
+      "task": null
+    }
+  ],
+  "project": "Gothic Emulador"
+}

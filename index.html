@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="shortcut icon" href="assets/favicon.ico">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<title>Gothic Emulador — Catálogo de desenvolvimento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#080606; --panel:#12090b; --line:#2a0a10; --text:#ffffff; --muted:#d6d2d2; --accent:#c4102a; --blood:#6e0d1f; --ok:#c4102a; --warn:#ffffff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.5 system-ui, "Segoe UI", sans-serif; }
+  header { padding:28px 24px 0; max-width:1200px; margin:auto; }
+  h1 { margin:0; font-size:26px; letter-spacing:.5px; } h1 span { color:var(--accent); }
+  .sub { color:var(--muted); margin:4px 0 18px; }
+  nav { display:flex; gap:4px; flex-wrap:wrap; border-bottom:1px solid var(--line); }
+  nav button { background:none; border:0; color:var(--muted); padding:10px 14px; cursor:pointer; font:inherit; border-bottom:2px solid transparent; }
+  nav button.on { color:var(--text); border-color:var(--accent); }
+  main { max-width:1200px; margin:auto; padding:20px 24px 60px; }
+  section { display:none; } section.on { display:block; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:12px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:14px 16px; }
+  .card b { display:block; font-size:24px; } .card small { color:var(--muted); }
+  table { width:100%; border-collapse:collapse; font-size:16px; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:500; position:sticky; top:0; background:var(--bg); }
+  td.num { font-variant-numeric:tabular-nums; text-align:right; }
+  code { font:14.5px ui-monospace, Consolas, monospace; color:#d6d2d2; }
+  input[type=search] { width:100%; max-width:420px; padding:8px 10px; background:var(--panel); border:1px solid var(--line); color:var(--text); border-radius:6px; font:inherit; margin-bottom:12px; }
+  .bar { height:8px; background:var(--line); border-radius:4px; overflow:hidden; } .bar i { display:block; height:100%; background:var(--accent); }
+  .sys { margin-bottom:10px; } .sys summary { cursor:pointer; display:grid; grid-template-columns:1fr 120px 52px; gap:12px; align-items:center; padding:8px 0; }
+  .sys ul { margin:4px 0 12px; padding-left:20px; color:var(--muted); font-size:16px; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:14px; background:var(--line); color:#d6d2d2; }
+  .tag.ok { background:#6e0d1f; color:#ffffff; } .tag.warn { background:#6e0d1f; color:#ffffff; }
+  h2 { font-size:18px; margin:24px 0 10px; } p.note { color:var(--muted); font-size:16px; }
+  .now { border-left:3px solid var(--accent); }
+  .now h3 { margin:0 0 6px; font-size:16px; } .now ul { margin:6px 0 0; padding-left:18px; color:var(--muted); font-size:16px; }
+  .ptabs { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; }
+  .ptabs button { background:var(--panel); border:1px solid var(--line); color:var(--muted); border-radius:6px; padding:6px 10px; cursor:pointer; font:inherit; font-size:15.5px; }
+  .ptabs button.on { color:var(--text); border-color:var(--accent); }
+  .ptabs button i { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; background:var(--line); }
+  .ptabs button i.done { background:var(--ok); } .ptabs button i.doing { background:var(--warn); }
+  .lang { position:absolute; top:28px; right:24px; display:flex; gap:6px; }
+  .lang button { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:4px 8px; cursor:pointer; color:var(--muted); font:14px system-ui, sans-serif; display:flex; align-items:center; gap:6px; }
+  .lang button.on { border-color:var(--accent); color:var(--text); }
+  .lang svg { width:20px; height:14px; border-radius:2px; display:block; }
+  header { position:relative; }
+  h4 { font-size:15.5px; color:var(--muted); margin:12px 0 4px; text-transform:uppercase; letter-spacing:.5px; }
+  .pager { margin-top:10px; color:var(--muted); font-size:15.5px; } .pager button { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:4px; padding:3px 10px; cursor:pointer; }
+  .cd { display:inline-block; font-size:13px; color:var(--muted); border:1px solid var(--line); border-radius:4px; padding:2px 10px; margin:0 0 8px; }
+  .cd b { color:#ffffff; font-variant-numeric:tabular-nums; font-weight:600; }
+  .hero { padding:36px 8px 28px; border-bottom:1px solid var(--line); } .hero h2 { font-size:44px; margin:0; letter-spacing:1px; text-transform:uppercase; }
+  .hero .tl { color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin:6px 0 18px; } .hero .tl span { color:#ff3b4f; }
+  .hero .row { display:flex; justify-content:space-between; color:var(--muted); font-size:15px; text-transform:uppercase; margin-top:24px; flex-wrap:wrap; gap:8px; }
+  .rm { list-style:none; padding:0; margin:0; } .rm li { display:flex; gap:12px; align-items:baseline; padding:8px 0; border-bottom:1px solid var(--line); }
+  .rm li b { min-width:260px; } .rm .dot { width:10px; height:10px; border-radius:50%; background:var(--line); flex:none; } .rm .ok .dot { background:#ff3b4f; } .rm .warn .dot { background:#ffffff; }
+  .upd { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:10px; } .upd div { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:10px; } .upd small { color:var(--muted); display:block; margin-bottom:4px; }
+  details.faq { border-bottom:1px solid var(--line); padding:8px 0; } details.faq summary { cursor:pointer; font-weight:600; } details.faq p { color:var(--muted); margin:6px 0 0; }
+  /* tema vampiro */
+  body { background: radial-gradient(ellipse at top, #1c0a0d 0%, #080606 45%, #080606 100%) fixed; font-family:"Segoe UI", system-ui, sans-serif; font-size:16px; }
+  h1, h2, h3, nav button, .hero h2, .cd small, th { font-family:"Cinzel", "Palatino Linotype", Georgia, serif; }
+  h1 { font-size:34px; font-weight:900; text-shadow:0 0 10px rgba(196,16,42,.35); } h1 span { color:var(--accent); }
+  h3 { color:#ff3b4f; letter-spacing:1px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+  header { position:relative; } header::after { content:""; display:block; height:14px; margin-top:-1px;
+    background: radial-gradient(circle at 8% 0, var(--blood) 6px, transparent 7px), radial-gradient(circle at 23% 0, var(--blood) 4px, transparent 5px),
+    radial-gradient(circle at 41% 0, var(--blood) 8px, transparent 9px), radial-gradient(circle at 63% 0, var(--blood) 5px, transparent 6px),
+    radial-gradient(circle at 82% 0, var(--blood) 7px, transparent 8px), linear-gradient(var(--blood) 3px, transparent 3px); }
+  nav button.on { color:#fff; } nav button { color:#d6d2d2; font-size:15px; }
+  .card { background:linear-gradient(160deg,#12090b,#080606); box-shadow:none; }
+  .card b { color:#ffffff; font-family:"Cinzel", Georgia, serif; }
+  .hero { background: radial-gradient(ellipse at 75% 40%, rgba(196,16,42,.14), transparent 60%); }
+  .hero h2 { font-size:58px; font-weight:900; color:#ffffff; text-shadow:0 0 14px rgba(196,16,42,.45); }
+    a { color:#ff3b4f; } ::selection { background:var(--blood); color:#fff; }
+  .rm .ok .dot { background:#c4102a; box-shadow:0 0 6px #c4102a; } .rm .warn .dot { background:#ffffff; }
+  ::-webkit-scrollbar { width:10px; } ::-webkit-scrollbar-thumb { background:var(--blood); border-radius:5px; } ::-webkit-scrollbar-track { background:#080606; }
+  td, li, p { color:var(--text); } .note, small { color:var(--muted); } code { color:#ffffff; } th { color:#d6d2d2; }
+  /* padrão de espaçamento: --s1 4px · --s2 8px · --s3 16px · --s4 24px · --s5 40px */
+  :root { --s1:4px; --s2:8px; --s3:16px; --s4:24px; --s5:40px; }
+  nav { gap:var(--s2); padding-bottom:var(--s1); margin-top:var(--s3); }
+  nav button { padding:var(--s2) var(--s3); }
+  main { padding:var(--s4) var(--s4) var(--s5); }
+  section > * + * { margin-top:var(--s3); }
+  h2, h3 { margin:var(--s5) 0 var(--s3); } section > h2:first-child, section > h3:first-child { margin-top:0; }
+  h4 { margin:var(--s4) 0 var(--s2); }
+  .grid { gap:var(--s3); margin-bottom:var(--s4); }
+  .card { padding:var(--s3) var(--s4); }
+  .card small { display:block; margin-top:var(--s1); }
+  th, td { padding:10px var(--s3); }
+  .upd { gap:var(--s3); } .upd div { padding:var(--s3); }
+  .rm li { padding:var(--s3) 0; gap:var(--s3); }
+  details.faq { padding:var(--s3) 0; } .sys summary { padding:var(--s3) 0; }
+  .note { margin:var(--s2) 0 var(--s3); } p { margin:var(--s2) 0 var(--s3); }
+  ul { margin:var(--s2) 0 var(--s3); } li + li { margin-top:var(--s1); }
+  .tag { padding:2px 10px; margin:2px var(--s1) 2px 0; }
+  .hero { margin-bottom:var(--s4); }
+  /* responsivo */
+  html, body { overflow-x:hidden; } img, svg { max-width:100%; }
+  header { display:flex; flex-wrap:wrap; align-items:center; column-gap:var(--s3); }
+  header > .cd { order:0; margin:0 0 var(--s2) auto; align-self:flex-start; height:30px; margin-top:0; display:flex; align-items:center; box-sizing:border-box; } header > .side { order:1; margin:0 0 var(--s2) 0; }
+  header > h1, header > .sub, header > nav { order:2; flex-basis:100%; } header::after { order:3; flex-basis:100%; }
+  table { display:block; max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  th { white-space:nowrap; } td { overflow-wrap:break-word; min-width:90px; } td.num { min-width:56px; } td code { overflow-wrap:anywhere; display:inline-block; min-width:150px; }
+  .card, .upd div, details, .sys { min-width:0; overflow-wrap:anywhere; }
+  .hero h2 { font-size:clamp(32px, 8vw, 58px); } h1 { font-size:clamp(24px, 5vw, 34px); }
+  .rm li { flex-wrap:wrap; } .rm li b { min-width:min(260px, 100%); }
+  input[type=search] { max-width:100%; }
+  @media (max-width:700px) {
+    header, main { padding-left:var(--s3); padding-right:var(--s3); }
+    nav button { padding:var(--s2) var(--s2); font-size:14px; }
+    .grid { grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); }
+    th, td { padding:8px 10px; } .card { padding:var(--s3); }
+    .sys summary { grid-template-columns:1fr 70px 44px; }
+  }
+  /* medidor de progresso geral */
+  .pg { background:linear-gradient(160deg,#12090b,#080606); border:1px solid var(--line); border-radius:14px; padding:var(--s4); margin:var(--s4) 0; }
+  .pg .lbl { font-size:13px; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); }
+  .pg .big { font:900 clamp(56px,12vw,96px)/1 "Cinzel", Georgia, serif; background:linear-gradient(90deg,#ff3b4f,#ff3b4f); -webkit-background-clip:text; background-clip:text; color:transparent; margin:var(--s2) 0 var(--s3); }
+  .pg .big sup { font-size:.4em; }
+  .pg .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:var(--s3); margin:var(--s3) 0 var(--s4); }
+  .pg .stats div { background:#080606; border:1px solid var(--line); border-radius:10px; padding:var(--s3); } .pg .stats b { display:block; font-size:26px; color:#ffffff; } .pg .stats div:first-child b { font-size:17px; line-height:1.3; } .pg .stats small { color:var(--muted); }
+  .pg .track { position:relative; display:flex; height:22px; border-radius:11px; overflow:hidden; background:#12090b; border:1px solid var(--line); }
+  .pg .track i { flex:1; border-right:1px solid #080606; position:relative; } .pg .track i:last-child { border-right:0; }
+  .pg .track i > em { position:absolute; inset:0 auto 0 0; background:linear-gradient(90deg,#6e0d1f,#c4102a); }
+  .pg .ms { display:grid; grid-template-columns:repeat(19,1fr); margin-top:var(--s2); font-size:12.5px; color:var(--muted); }
+  .pg .ms span { grid-row:auto; white-space:nowrap; position:relative; padding-left:12px; } .pg .ms span::before { content:""; position:absolute; left:0; top:5px; width:7px; height:7px; border-radius:50%; background:#2a0a10; } .pg .ms span.ok::before { background:#ff3b4f; }
+  @media (max-width:700px) { .pg .ms { grid-template-columns:repeat(2,1fr); gap:var(--s1); } .pg .ms span { grid-column:auto !important; } }
+  /* cabeçalho mais respirado */
+  header { padding-top:var(--s4); row-gap:var(--s2); }
+  header > h1 { margin-top:var(--s3); }
+  header > .sub { margin:var(--s2) 0 var(--s5); }
+  header > nav { margin-top:0; }
+  nav { gap:var(--s2) var(--s3); padding:var(--s2) 0 var(--s3); }
+  nav button { padding:10px var(--s3); }
+  /* redesenho: roadmap compacto, abas leves */
+  .rm2 { list-style:none; padding:0; margin:0; columns:2 340px; column-gap:var(--s5); }
+  .rm2 li { break-inside:avoid; display:flex; gap:var(--s2); align-items:baseline; padding:6px 0; border-bottom:1px solid rgba(255,255,255,.04); font-size:15px; }
+  .rm2 .n { font:600 12px ui-monospace,Consolas,monospace; color:#8c8686; min-width:22px; }
+  .rm2 .t { color:#d6d2d2; } .rm2 .s { color:#8c8686; font-size:13px; text-transform:lowercase; white-space:nowrap; }
+  .rm2 li.ok .t { color:#ffffff; } .rm2 li.ok .s { color:#ff3b4f; } .rm2 li.warn .t { color:#ffffff; } .rm2 li.warn .s { color:#ffffff; }
+  .lead { font-size:18px; color:var(--text); max-width:820px; line-height:1.6; margin:0 0 var(--s4); }
+  details.tech { margin-top:var(--s5); border:1px solid var(--line); border-radius:10px; padding:var(--s3) var(--s4); background:rgba(0,0,0,.2); }
+  details.tech > summary { cursor:pointer; color:var(--muted); font-size:14px; letter-spacing:1px; text-transform:uppercase; }
+  details.tech[open] > summary { margin-bottom:var(--s3); }
+  .tl { display:grid; gap:var(--s3); } .tl > div { background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:8px; padding:var(--s3); }
+  .tl p { margin:var(--s2) 0 0; }
+  #subnav { display:none; gap:var(--s2) var(--s3); flex-wrap:wrap; padding:0 0 var(--s3) var(--s3); border-bottom:1px solid var(--line); }
+  #subnav button { background:none; border:0; color:#d6d2d2; font:inherit; font-size:14px; padding:6px var(--s3); cursor:pointer; border-radius:999px; }
+  #subnav button.on { background:var(--blood); color:#fff; }
+  header > #subnav { order:2; flex-basis:100%; }
+  /* logo no lugar do título, com brilho branco translúcido */
+  h1.logo { display:inline-block; margin:var(--s2) 0 var(--s3); line-height:0; }
+  h1.logo img { display:block; height:auto; width:min(520px, 100%); filter:drop-shadow(0 0 2px rgba(255,255,255,.3)) drop-shadow(0 0 9px rgba(255,255,255,.12)); }
+  .side { display:flex; flex-direction:column; align-items:center; gap:var(--s2); }
+  .side .lang { position:static; }
+  /* foto de fundo: fica atrás de um véu com as mesmas cores do site; ajustar a força pelos alfas */
+  html { background:#000; }
+  body { background:transparent; }
+  .mk { color:#ff3b4f; } .mk.off { color:#8c8686; }
+  /* caixa única: preto fosco transparente */
+  :root { --box:rgba(14,8,10,.38); }
+  main > section, header > nav { background:var(--box); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+    border:1px solid var(--line); border-radius:14px; }
+  main > section { padding:16px; margin-top:12px; }
+  header > nav { padding:4px 8px; }
+  main .card, main .pg, main .upd div, main .tl > div, main details, main .pg .stats div { background:rgba(0,0,0,.2); border-color:var(--line); border-radius:10px; }
+  main .card, main .pg, main .upd div, main details, main .tl > div { border-color:rgba(196,16,42,.28); }
+  main .tl > div { border-left:3px solid var(--accent); }
+  /* fumaça na logo: apagar este bloco e o script "fumaça" desliga o efeito */
+  h1.logo { position:relative; isolation:isolate; }
+  h1.logo img { position:relative; z-index:1; }
+  h1.logo canvas { position:absolute; pointer-events:none; filter:blur(.6px); }
+  h1.logo canvas.atras { z-index:0; } h1.logo canvas.frente { z-index:2; mix-blend-mode:screen; opacity:.9; }
+</style>
+</head>
+<body>
+<header>
+  <div class="cd" id="cd"></div>
+  <div class="side"><div class="lang" id="lang">
+    <button data-l="pt" title="Português (Brasil)"><svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#009c3b"/><path d="M10 1.6 18.2 7 10 12.4 1.8 7z" fill="#ffdf00"/><circle cx="10" cy="7" r="3.1" fill="#002776"/></svg>BR</button>
+    <button data-l="en" title="English"><svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#fff"/><g fill="#b22234"><rect width="20" height="1.08"/><rect y="2.15" width="20" height="1.08"/><rect y="4.3" width="20" height="1.08"/><rect y="6.46" width="20" height="1.08"/><rect y="8.61" width="20" height="1.08"/><rect y="10.77" width="20" height="1.08"/><rect y="12.92" width="20" height="1.08"/></g><rect width="8.5" height="7.54" fill="#3c3b6e"/></svg>EUA</button>
+    <button data-l="ru" title="Русский"><svg viewBox="0 0 20 14"><rect width="20" height="4.67" fill="#fff"/><rect y="4.67" width="20" height="4.67" fill="#0039a6"/><rect y="9.33" width="20" height="4.67" fill="#d52b1e"/></svg>RU</button>
+  </div></div>
+  <h1 class="logo"><img src="assets/logo.png" alt="Gothic Emulador" width="1000" height="auto"></h1>
+  <div class="sub" id="sub">Carregando…</div>
+  <nav id="nav"></nav>
+  <nav id="subnav"></nav>
+</header>
+<main>
+  <section id="project"></section>
+  <section id="overview"></section>
+  <section id="phases"></section>
+  <section id="systems"></section>
+  <section id="classes"></section>
+  <section id="brain"></section>
+</main>
+<script>
+// Idiomas: UI fixa abaixo (UI[lang][chave]); conteúdo dos dados vem de data/i18n.json (texto original → tradução).
+const UI = {
+  pt: { techMore:"Detalhes técnicos", needOpen:"O que ainda falta", leadSrc:(a,b)=>`Reunimos ${a} fontes de pesquisa (documentos, ferramentas e dados). Elas são consultadas antes de qualquer descoberta nova.`, leadDb:(a,b)=>`${a} bases de dados encontradas nas fontes: itens, mundo, criaturas e regras do jogo que o servidor vai precisar.`, leadDec:(a,b)=>`O leitor do projeto já abriu ${a} capturas do servidor oficial, com ${b} pacotes lidos sem nenhuma falha.`, leadNeed:(a,b)=>`${b} descobertas confirmadas até agora e ${a} pontos ainda em aberto.`, proj:{"pgL": "Progresso geral do servidor", "pgMs": "Marco mais avançado", "pgPh": "fases concluídas", "pgCl": "classes com nome", "pgDi": "descobertas confirmadas", "pgM": [["Capturas lidas", 2], ["Primeira conexão", 8], ["No mundo", 12], ["Combate", 14], ["Jogável", 17], ["Completo", 18]], "pgNote": "Média do progresso medido das 19 fases. Cada fase só avança com prova.","cd": "Servidores oficiais fecham em", "cdU": ["dias", "horas", "min", "seg"], "cdEnd": "Servidores oficiais encerrados", "h1": "Building a World", "h2": "Servidor reconstruído <span>do zero</span>", "st": "Em desenvolvimento.<br>Ainda sem versão pública.", "mt": "O mundo fica.", "rm": "Roadmap", "up": "Atualizações", "all": "Ver todas", "faq": "Perguntas frequentes", "q": [["Isso é oficial?", "Não. É um projeto independente de fãs, sem ligação com a desenvolvedora ou a publicadora do jogo."], ["O que é o Project Gothic?", "Um servidor escrito do zero em Rust, para que o mundo continue jogável depois do fechamento dos servidores oficiais."], ["Preciso ter o jogo?", "Sim. O projeto não distribui arquivos do jogo; o cliente usado é o seu."], ["Como o servidor é construído?", "A partir de capturas de rede gravadas no servidor oficial, medidas e documentadas antes de virar código. Nada é inventado."], ["Quando vou poder jogar?", "Ainda não há data. O progresso real de cada fase aparece no roadmap e nas abas deste site."]]}, lvTitle:"Escala de entendimento das capturas",lvNote:"Cada nível só conta com prova medida. Novos critérios entram como subníveis.",lvCols:["Nível","O quê","Prova exigida","Status","Evidência"],lvSt:{feito:"feito",parcial:"parcial",recurso:"material existe",falta:"falta"}, discTitle:"Descobertas",discNote:"O que as capturas revelaram (venha de que captura vier) e quais fases isso alimenta.",discCols:["Id","Tipo","Descoberta","Prova","Alimenta","Status"], brain:{title:"O que alimenta esta fase (cérebro único)",when:"Quando",owner:"Quem",plan:"plano",exec:"execução",comps:"Componentes do protocolo",classes:"classes",seen:"vistos nas capturas",seenWait:"cobertura nas capturas: após o atlas (T-0009)",ds:"Datasheets",caps:"Capturas",re:"Análise",src:"Fontes",doc:"Documentado em",none:"—"}, title:"Gothic Emulador — Catálogo de desenvolvimento", loading:"Carregando…", tabs:["Projeto","Visão geral","Fases","Sistemas","Classes / Pacotes","Capturas","Decodificação","Bancos de dados","Fontes","Necessário","Diário"],
+    sub:(b,g)=>`Build in Rust · cliente ${b} · atualizado em ${g}`, checks:"checks com prova", systems:"sistemas mapeados", classes:"classes (type_idx) catalogadas",
+    sessions:"sessões de captura", sources:"fontes de referência", needed:"itens necessários em aberto", dbs:"bancos / conjuntos de dados", read:"pacotes lidos pelo decoder Gothic",
+    pctFrames:"decodificados até frames do carrier", now:"Agora", next:"Próximo", updated:"atualizado", phases:"Fases", phase:"Fase", delivery:"Entrega", progress:"Progresso", status:"Status",
+    rule:"Regra do projeto: nenhum dado é inventado. Cada fato aponta para uma captura, um arquivo de referência ou a análise do cliente. Progresso só sobe com prova (teste, captura ou funcionamento ao vivo).",
+    card:"ficha", dependsOn:"depende de", deliverables:"Entregas", sysNote:"Lista base: checklist de capturas de referência. Um item só conta quando tem prova.", proof:"prova",
+    clsNote:(s,v)=>`Fonte: ${s} (schema ${v}). type_idx identifica a classe no envelope AZ-Reflect.`,
+    clsSearch:"Buscar por nome, type_idx ou UUID…", cls:"Classe", page:"página", nClasses:"classes", sessionsN:"sessões", layout:"Estrutura",
+    capCols:["Sessão","Atividade","Início","Duração (s)","Pacotes","Marcadores","Tamanho"],
+    srcNote:"Fontes de referência usadas para estudo (comportamento e fatos do protocolo). Nomes reais não são publicados. O código do servidor é escrito do zero.",
+    srcCols:["Nome","Resumo","Útil para","Prioridade","Arquivos","Tamanho","Admin","Banco"],
+    dbNote:"Bancos e conjuntos de dados encontrados nas fontes (T-0001). Só estrutura e nomes; nenhum dado pessoal.", dbCols:["Fonte","Tipo","O que guarda","Tabelas / abas"],
+    decNote:g=>`Resultado do leitor Gothic (Rust): capturas das coletas A, B e C → datagrama GridMate → LZ4 → frames do carrier. Gerado em ${g}.`,
+    decRead:"sessões lidas", decEv:"eventos (datagramas)", decOk:"decodificados até frames", filter:"Filtrar sessões…", dup:"duplicada",
+    decCols:["Programa","Sessão","Eventos","OK %","LZ4","Frames","Canais","Início","Dur. (s)","Marc.","Erros"],
+    needCols:["Id","Área","O que falta","Resolução","Status"], jNote:"Diário de desenvolvimento do servidor.", jCols:["Quando","Área","O que mudou"],
+    prio:{alta:"alta",media:"média",baixa:"baixa"}, err:"Erro ao carregar dados: ", untranslated:"" },
+  en: { techMore:"Technical details", needOpen:"Still missing", leadSrc:(a,b)=>`We gathered ${a} research sources (documents, tools and data). They are checked before any new discovery.`, leadDb:(a,b)=>`${a} databases found in the sources: items, world, creatures and game rules the server will need.`, leadDec:(a,b)=>`The project reader has opened ${a} captures of the official server, with ${b} packets read without a single failure.`, leadNeed:(a,b)=>`${b} confirmed discoveries so far and ${a} open points.`, proj:{"pgL": "Overall server progress", "pgMs": "Furthest milestone", "pgPh": "phases done", "pgCl": "classes named", "pgDi": "confirmed discoveries", "pgM": [["Captures read", 2], ["First connection", 8], ["In the world", 12], ["Combat", 14], ["Playable", 17], ["Complete", 18]], "pgNote": "Average of the measured progress of the 19 phases. A phase only advances with proof.","cd": "Official servers close in", "cdU": ["days", "hours", "min", "sec"], "cdEnd": "Official servers closed", "h1": "Building a World", "h2": "Server rebuilt <span>from scratch</span>", "st": "In development.<br>No public release yet.", "mt": "The world stays.", "rm": "Roadmap", "up": "Updates", "all": "See all", "faq": "FAQ", "q": [["Is this official?", "No. It is an independent fan project, not affiliated with the game's developer or publisher."], ["What is Project Gothic?", "A server written from scratch in Rust, so the world stays playable after the official servers close."], ["Do I need the game?", "Yes. The project does not distribute game files; you use your own client."], ["How is the server built?", "From network captures recorded on the official server, measured and documented before becoming code. Nothing is made up."], ["When can I play?", "No date yet. The real progress of each phase is shown in the roadmap and the tabs of this site."]]}, lvTitle:"Capture understanding scale",lvNote:"Each level only counts with measured proof. New criteria are added as sub-levels.",lvCols:["Level","What","Required proof","Status","Evidence"],lvSt:{feito:"done",parcial:"partial",recurso:"material exists",falta:"missing"}, discTitle:"Discoveries",discNote:"What the captures revealed (whatever capture it came from) and which phases it feeds.",discCols:["Id","Type","Discovery","Proof","Feeds","Status"], brain:{title:"What feeds this phase (single brain)",when:"When",owner:"Who",plan:"plan",exec:"execution",comps:"Protocol components",classes:"classes",seen:"seen in captures",seenWait:"capture coverage: after the atlas (T-0009)",ds:"Datasheets",caps:"Captures",re:"Analysis",src:"Sources",doc:"Documented in",none:"—"}, title:"Gothic Emulador — Development catalog", loading:"Loading…", tabs:["Project","Overview","Phases","Systems","Classes / Packets","Captures","Decoding","Databases","Sources","Needed","Changelog"],
+    sub:(b,g)=>`Build in Rust · client ${b} · updated ${g}`, checks:"checks with proof", systems:"systems mapped", classes:"classes (type_idx) catalogued",
+    sessions:"capture sessions", sources:"reference sources", needed:"open needed items", dbs:"databases / datasets", read:"packets read by the Gothic decoder",
+    pctFrames:"decoded down to carrier frames", now:"Now", next:"Next", updated:"updated", phases:"Phases", phase:"Phase", delivery:"Deliverable", progress:"Progress", status:"Status",
+    rule:"Project rule: no data is invented. Every fact points to a capture, a reference file or analysis of the client. Progress only goes up with proof (test, capture or live behaviour).",
+    card:"task card", dependsOn:"depends on", deliverables:"Deliverables", sysNote:"Base list: capture checklist used as reference. An item only counts when it has proof.", proof:"proof",
+    clsNote:(s,v)=>`Source: ${s} (schema ${v}). type_idx identifies the class in the AZ-Reflect envelope.`,
+    clsSearch:"Search by name, type_idx or UUID…", cls:"Class", page:"page", nClasses:"classes", sessionsN:"sessions", layout:"Layout",
+    capCols:["Session","Activity","Start","Duration (s)","Packets","Markers","Size"],
+    srcNote:"Reference sources used for study (behaviour and protocol facts). Real names are not published. The server code is written from scratch.",
+    srcCols:["Name","Summary","Useful for","Priority","Files","Size","Admin","DB"],
+    dbNote:"Databases and datasets found in the sources (T-0001). Structure and names only; no personal data.", dbCols:["Source","Type","What it holds","Tables / sheets"],
+    decNote:g=>`Gothic reader output (Rust): captures from collectors A, B and C → GridMate datagram → LZ4 → carrier frames. Generated ${g}.`,
+    decRead:"sessions read", decEv:"events (datagrams)", decOk:"decoded down to frames", filter:"Filter sessions…", dup:"duplicate",
+    decCols:["Program","Session","Events","OK %","LZ4","Frames","Channels","Start","Dur. (s)","Mark.","Errors"],
+    needCols:["Id","Area","What is missing","Resolution","Status"], jNote:"Server development changelog.", jCols:["When","Area","What changed"],
+    prio:{alta:"high",media:"medium",baixa:"low"}, err:"Failed to load data: ", untranslated:"Some descriptions are only available in Portuguese." },
+  ru: { techMore:"Технические детали", needOpen:"Чего ещё не хватает", leadSrc:(a,b)=>`Мы собрали ${a} исследовательских источников (документы, инструменты и данные других проектов). Их проверяют перед любым новым открытием.`, leadDb:(a,b)=>`${a} баз данных найдено в источниках: предметы, мир, существа и правила игры, которые понадобятся серверу.`, leadDec:(a,b)=>`Читатель проекта открыл ${a} захватов официального сервера, ${b} пакетов прочитано без единой ошибки.`, leadNeed:(a,b)=>`Подтверждено открытий: ${b}; открытых вопросов: ${a}.`, proj:{"pgL": "Общий прогресс сервера", "pgMs": "Самая дальняя веха", "pgPh": "фаз завершено", "pgCl": "классов с именем", "pgDi": "подтверждённых открытий", "pgM": [["Захваты прочитаны", 2], ["Первое подключение", 8], ["В мире", 12], ["Бой", 14], ["Играбельно", 17], ["Готово", 18]], "pgNote": "Среднее измеренного прогресса 19 фаз. Фаза продвигается только с доказательством.","cd": "Официальные серверы закроются через", "cdU": ["дн", "ч", "мин", "сек"], "cdEnd": "Официальные серверы закрыты", "h1": "Building a World", "h2": "Сервер, воссозданный <span>с нуля</span>", "st": "В разработке.<br>Публичной версии пока нет.", "mt": "Мир остаётся.", "rm": "Дорожная карта", "up": "Обновления", "all": "Все", "faq": "Вопросы и ответы", "q": [["Это официально?", "Нет. Это независимый фанатский проект, не связанный с разработчиком или издателем игры."], ["Что такое Project Gothic?", "Сервер, написанный с нуля на Rust, чтобы мир оставался доступным после закрытия официальных серверов."], ["Нужна ли игра?", "Да. Проект не распространяет файлы игры; используется ваш собственный клиент."], ["Как строится сервер?", "По сетевым захватам с официального сервера, измеренным и задокументированным до написания кода. Ничего не выдумано."], ["Когда можно будет играть?", "Даты пока нет. Реальный прогресс каждой фазы виден в дорожной карте и вкладках сайта."]]}, lvTitle:"Шкала понимания захватов",lvNote:"Уровень засчитывается только с измеренным доказательством. Новые критерии добавляются подуровнями.",lvCols:["Уровень","Что","Требуемое доказательство","Статус","Свидетельство"],lvSt:{feito:"готово",parcial:"частично",recurso:"материал есть",falta:"нет"}, discTitle:"Открытия",discNote:"Что показали захваты (из какого бы захвата это ни пришло) и какие фазы это питает.",discCols:["Id","Тип","Открытие","Доказательство","Питает","Статус"], brain:{title:"Что питает эту фазу (единый мозг)",when:"Когда",owner:"Кто",plan:"план",exec:"исполнение",comps:"Компоненты протокола",classes:"классов",seen:"замечено в захватах",seenWait:"покрытие захватами: после атласа (T-0009)",ds:"Datasheets",caps:"Захваты",re:"Анализ",src:"Источники",doc:"Документировано в",none:"—"}, title:"Gothic Emulador — Каталог разработки", loading:"Загрузка…", tabs:["Проект","Обзор","Фазы","Системы","Классы / Пакеты","Захваты","Декодирование","Базы данных","Источники","Нужно","Дневник"],
+    sub:(b,g)=>`Build in Rust · клиент ${b} · обновлено ${g}`, checks:"проверок с доказательством", systems:"систем описано", classes:"классов (type_idx) в каталоге",
+    sessions:"сессий захвата", sources:"справочных источников", needed:"открытых потребностей", dbs:"баз / наборов данных", read:"пакетов прочитано декодером Gothic",
+    pctFrames:"декодировано до кадров carrier", now:"Сейчас", next:"Далее", updated:"обновлено", phases:"Фазы", phase:"Фаза", delivery:"Результат", progress:"Прогресс", status:"Статус",
+    rule:"Правило проекта: никакие данные не выдумываются. Каждый факт ссылается на захват, справочный файл или анализ клиента. Прогресс растёт только с доказательством (тест, захват или работа вживую).",
+    card:"карточка", dependsOn:"зависит от", deliverables:"Результаты", sysNote:"Базовый список: чек-лист захватов для справки. Пункт засчитывается только с доказательством.", proof:"доказательство",
+    clsNote:(s,v)=>`Источник: ${s} (схема ${v}). type_idx определяет класс в конверте AZ-Reflect.`,
+    clsSearch:"Поиск по имени, type_idx или UUID…", cls:"Класс", page:"страница", nClasses:"классов", sessionsN:"сессий", layout:"Структура",
+    capCols:["Сессия","Активность","Начало","Длительность (с)","Пакеты","Метки","Размер"],
+    srcNote:"Частные справочные источники для изучения (поведение и факты протокола). Настоящие названия не публикуются. Код сервера пишется с нуля.",
+    srcCols:["Имя","Описание","Полезно для","Приоритет","Файлы","Размер","Админ","БД"],
+    dbNote:"Базы и наборы данных, найденные в источниках (T-0001). Только структура и названия; никаких личных данных.", dbCols:["Источник","Тип","Что содержит","Таблицы / листы"],
+    decNote:g=>`Результат читателя Gothic (Rust): захваты от захватчиков A, B и C → датаграмма GridMate → LZ4 → кадры carrier. Создано ${g}.`,
+    decRead:"сессий прочитано", decEv:"событий (датаграмм)", decOk:"декодировано до кадров", filter:"Фильтр сессий…", dup:"дубликат",
+    decCols:["Программа","Сессия","События","OK %","LZ4","Кадры","Каналы","Начало","Длит. (с)","Метки","Ошибки"],
+    needCols:["Id","Область","Чего не хватает","Решение","Статус"], jNote:"Дневник разработки сервера.", jCols:["Когда","Область","Что изменилось"],
+    prio:{alta:"высокий",media:"средний",baixa:"низкий"}, err:"Ошибка загрузки данных: ", untranslated:"Некоторые описания доступны только на португальском." },
+};
+const LOCALE = { pt:"pt-BR", en:"en-US", ru:"ru-RU" };
+let lang = localStorage.getItem("lang") || ({pt:"pt",en:"en",ru:"ru"}[(navigator.language||"pt").slice(0,2)] ?? "pt");
+let I18N = {};
+const t = k => UI[lang][k];
+const c = s => (lang !== "pt" && I18N[lang]?.[s]) || s;   // conteúdo traduzido (ou o original)
+const TAB_IDS = ["project","overview","phases","systems","classes","brain"];
+const esc = s => String(s ?? "").replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+const ec = s => esc(c(s));
+const fmtB = n => n == null ? "—" : n > 1e9 ? (n/1e9).toFixed(1)+" GB" : n > 1e6 ? (n/1e6).toFixed(1)+" MB" : n > 1e3 ? (n/1e3).toFixed(0)+" KB" : n+" B";
+const num = n => (n ?? 0).toLocaleString(LOCALE[lang]);
+const $ = id => document.getElementById(id);
+const nav = $("nav");
+let current = (location.hash.slice(1) && TAB_IDS.includes(location.hash.slice(1))) ? location.hash.slice(1) : "project";
+const TOP = ["project","overview","phases","systems","classes","brain"];
+const GROUP = [];
+function show(id) {
+  current = id;
+  for (const tid of TAB_IDS) $(tid).classList.toggle("on", tid === id);
+  for (const b of nav.children) b.classList.toggle("on", b.dataset.t === id || (b.dataset.t === "classes" && GROUP.includes(id)));
+  $("subnav").style.display = GROUP.includes(id) ? "flex" : "none";
+  for (const b of $("subnav").children) b.classList.toggle("on", b.dataset.t === id);
+  history.replaceState(null, "", "#" + id);
+}
+const BR = {
+  pt:{tab:"Comportamento das criaturas",title:"Comportamento das criaturas",lead:"Quanto do comportamento real de cada criatura já foi confirmado nas capturas. Cada situação é aprendida em parte das gravações e auditada em outras; só conta como aprovada se a auditoria bater.",
+      caps:"capturas analisadas",cols:["Criatura","Confirmado","Decisões vistas","Gravações","Situações aprovadas","Em dúvida","Faltam gravações","Pedidos abertos","Atualizado"],goal:"meta",none:"Ainda sem dados."},
+  en:{tab:"Creature behavior",title:"Creature behavior",lead:"How much of each creature's real behavior is already confirmed by captures. Each situation is learned from part of the recordings and audited on others; it only counts as approved if the audit matches.",
+      caps:"captures analyzed",cols:["Creature","Confirmed","Decisions seen","Recordings","Situations approved","In doubt","Need recordings","Open requests","Updated"],goal:"goal",none:"No data yet."},
+  ru:{tab:"Поведение существ",title:"Поведение существ",lead:"Какая часть реального поведения каждого существа уже подтверждена захватами. Каждая ситуация изучается на части записей и проверяется на других; одобряется только при совпадении проверки.",
+      caps:"захватов проанализировано",cols:["Существо","Подтверждено","Решений","Записей","Ситуаций одобрено","Под сомнением","Нужны записи","Открытых запросов","Обновлено"],goal:"цель",none:"Данных пока нет."}};
+let BRAIN = null;
+function renderBrain() {
+  const L = BR[lang] || BR.pt, b = BRAIN;
+  if (!b || !b.especies.length) { $("brain").innerHTML = `<h2>${L.title}</h2><p class="note">${L.none}</p>`; return; }
+  const avg = b.especies.reduce((a, e) => a + e.eficiencia * e.decisoes, 0) / Math.max(1, b.especies.reduce((a, e) => a + e.decisoes, 0));
+  $("brain").innerHTML = `<h2>${L.title}</h2><p class="note">${L.lead}</p>
+    <div class="grid"><div class="card"><b>${avg.toFixed(1)}%</b><small>${L.cols[1]} (${L.goal} ${b.especies[0].meta}%)</small></div>
+      <div class="card"><b>${num(b.capturas_analisadas ?? 0)}</b><small>${L.caps}</small></div>
+      <div class="card"><b>${b.especies.reduce((a, e) => a + e.aprovadas, 0)}/${b.especies.reduce((a, e) => a + e.situacoes, 0)}</b><small>${L.cols[4]}</small></div></div>
+    <table><tr>${L.cols.map(x => `<th>${x}</th>`).join("")}</tr>${[...b.especies].sort((x, y) => y.eficiencia - x.eficiencia || y.decisoes - x.decisoes).map(e => `<tr><td>${esc(e.nome)}</td>
+      <td><div class="track" style="display:block;height:8px;min-width:90px"><em style="display:block;height:100%;width:${Math.min(100, 100 * e.eficiencia / e.meta)}%;background:var(--ok)"></em></div>${e.eficiencia}% / ${e.meta}%</td>
+      <td class="num">${num(e.decisoes)}</td><td class="num">${e.gravacoes}</td><td class="num">${e.aprovadas}/${e.situacoes}</td>
+      <td class="num">${e.reprovadas}</td><td class="num">${e.faltam}</td><td class="num">${e.pedidos}</td><td>${esc(e.atualizado)}</td></tr>`).join("")}</table>
+    <p class="note">${esc(b.gerado)}</p>`;
+}
+const load = n => fetch(`data/${n}.json`).then(r => r.json());
+let D = null, curPhase = null, DISC = [];
+
+function brainHtml(b) {
+  if (!b) return "";
+  const B = t("brain"), list = a => (a && a.length) ? `<ul>${a.map(x => `<li>${ec(x)}</li>`).join("")}</ul>` : `<p class="note">${B.none}</p>`;
+  const seen = b.components_seen == null ? `<p class="note">${B.seenWait}</p>` : `<p class="note">${b.components_seen}/${b.components.length} ${B.seen}</p>`;
+  return `<h3>${B.title}</h3>
+    <p class="note">${B.when}: ${ec(b.when)} · ${B.owner}: ${ec(b.owner?.plan)} → ${ec(b.owner?.exec)}</p>
+    <h4>${B.comps} (${b.classes_total} ${B.classes})</h4>
+    <div>${b.components.map(c => `<span class="tag ${c.seen_sessions ? "ok" : ""}" title="${c.classes} ${B.classes}">${esc(c.name)} · ${c.classes}${c.seen_sessions ? ` · ${c.seen_sessions}×` : ""}</span>`).join(" ") || B.none}</div>${seen}
+    <h4>${B.ds}</h4>${list(b.datasheets)}<h4>${B.caps}</h4>${list(b.captures)}<h4>${B.re}</h4>${list(b.re)}
+    <p class="note">${B.doc}: <code>${esc(b.documented_in)}</code></p>`;
+}
+const CLOSE = new Date("2027-01-31T23:59:59-03:00");
+function tick() {
+  const P = t("proj"), ms = CLOSE - Date.now();
+  if (ms <= 0) { $("cd").textContent = P.cdEnd; return; }
+  const v = [Math.floor(ms/864e5), Math.floor(ms/36e5)%24, Math.floor(ms/6e4)%60, Math.floor(ms/1e3)%60];
+  $("cd").innerHTML = `${P.cd} <b>${v[0]}${P.cdU[0][0]} ${String(v[1]).padStart(2,"0")}h ${String(v[2]).padStart(2,"0")}m ${String(v[3]).padStart(2,"0")}s</b>`;
+}
+setInterval(tick, 1000);
+function renderProject(meta) {
+  const P = t("proj"), cls = st => st==="concluída"?"ok":st==="em andamento"?"warn":"";
+  const fmtD = w => { const d = new Date(String(w).slice(0,10)+"T12:00:00"); return isNaN(d) ? esc(w) : d.toLocaleDateString(LOCALE[lang],{day:"numeric",month:"short",year:"numeric"}); };
+  const ph = meta.phases, pct = ph.reduce((a,p) => a + (p.percent ?? 0), 0) / ph.length;
+  const done = ph.filter(p => p.status === "concluída"), last = done[done.length-1];
+  const hunt = (D && D[2] && D[2].hunt) || {};
+  const nd = (DISC || []).filter(d => d.status === "confirmada").length;
+  const pg = `<div class="pg"><div class="lbl">${P.pgL}</div>
+    <div class="big">${pct.toLocaleString(LOCALE[lang],{minimumFractionDigits:1,maximumFractionDigits:1})}<sup>%</sup></div>
+    <div class="stats"><div><b>${last ? ec(last.name) : "—"}</b><small>${P.pgMs}</small></div>
+      <div><b>${done.length}/${ph.length}</b><small>${P.pgPh}</small></div>
+      ${hunt.total ? `<div><b>${num(hunt.named)}/${num(hunt.total)}</b><small>${P.pgCl}</small></div>` : ""}
+      <div><b>${nd}</b><small>${P.pgDi}</small></div></div>
+    <div class="track">${ph.map(p => `<i title="${p.phase}. ${esc(c(p.name))} — ${p.percent ?? 0}%"><em style="width:${p.percent ?? 0}%"></em></i>`).join("")}</div>
+    <div class="ms">${P.pgM.map(([n,f]) => `<span class="${(ph[f]?.percent ?? 0) >= 100 ? "ok" : ""}" style="grid-column:${f+1}">${n}</span>`).join("")}</div>
+    <p class="note">${P.pgNote}</p></div>`;
+  $("project").innerHTML = `${pg}
+    <h3>${P.rm}</h3><ol class="rm2">${meta.phases.map(p => `<li class="${cls(p.status)}"><span class="n">${String(p.phase).padStart(2,"0")}</span><span class="t">${ec(p.name)}</span><span class="s">— ${ec(p.status)}${p.percent && p.percent < 100 ? ` · ${p.percent}%` : ""}</span></li>`).join("")}</ol>
+    <h3>${P.faq}</h3>${P.q.map(([q,a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join("")}`;
+}
+function render() {
+  const [meta, systems, classes, captures] = D;
+  document.documentElement.lang = LOCALE[lang]; document.title = t("title");
+  for (const b of $("lang").children) b.classList.toggle("on", b.dataset.l === lang);
+  nav.innerHTML = "";
+  const ORIG = ["project","overview","phases","systems","classes","captures","decoded","databases","sources","needed","journal"];
+  const lab = id => id === "brain" ? BR[lang].tab : t("tabs")[ORIG.indexOf(id)];
+  for (const id of TOP) { const b = document.createElement("button"); b.textContent = lab(id); b.dataset.t = id; b.onclick = () => show(id); nav.append(b); }
+  $("subnav").innerHTML = "";
+  for (const id of GROUP) { const b = document.createElement("button"); b.textContent = lab(id); b.dataset.t = id; b.onclick = () => show(id); $("subnav").append(b); }
+  $("sub").textContent = t("sub")(String(meta.client_build).split(".").slice(0,2).join("."), String(meta.generated_at).slice(0,16)) + (t("untranslated") ? " · " + t("untranslated") : "");
+  renderProject(meta); tick(); renderBrain();
+  const items = systems.reduce((a, s) => a + s.total, 0), done = systems.reduce((a, s) => a + s.done, 0);
+  const k = meta.counts;
+  const stTag = st => `<span class="tag ${st==="concluída"?"ok":st==="em andamento"?"warn":""}">${ec(st)}</span>`;
+
+  $("overview").innerHTML = `
+    <div class="grid">
+      <div class="card"><b>${done}/${items}</b><small>${t("checks")}</small></div>
+      <div class="card"><b>${k.systems}</b><small>${t("systems")}</small></div>
+      <div class="card"><b>${k.classes}</b><small>${t("classes")}</small></div>
+      <div class="card"><b>${k.captures}</b><small>${t("sessions")}</small></div>
+      <div class="card"><b>${k.needed}</b><small>${t("needed")}</small></div>
+      <div class="card"><b>${num(k.decoded_events)}</b><small>${t("read")}</small></div>
+      <div class="card"><b>${k.decoded_events ? (k.decoded_ok*100/k.decoded_events).toFixed(2) : 0}%</b><small>${t("pctFrames")}</small></div>
+    </div>
+    <h2>${t("now")}</h2>
+    <div class="card now"><h3>${ec(meta.now?.headline ?? "—")}</h3>
+      <div>${ec(meta.now?.doing ?? "")}</div>
+      <ul>${(meta.now?.last_done||[]).map(x => `<li><b class="mk">✔</b> ${ec(x)}</li>`).join("")}</ul>
+      <div style="margin-top:8px;color:var(--muted);font-size:16px">${t("next")}: ${ec(meta.now?.next ?? "—")} · ${t("updated")} ${esc(meta.now?.updated ?? "")}</div></div>
+`;
+
+  $("phases").innerHTML = `<div class="ptabs" id="ptabs">${meta.phases.map(p => `<button data-p="${p.phase}"><i class="${p.status==="concluída"?"done":p.status==="em andamento"?"doing":""}"></i>F${p.phase} · ${ec(p.name)}</button>`).join("")}</div><div id="pbody"></div>`;
+  window.showPhase = (n, stay) => {
+    const p = meta.phases.find(x => x.phase === n) || meta.phases[0];
+    curPhase = p.phase;
+    for (const b of $("ptabs").children) b.classList.toggle("on", +b.dataset.p === p.phase);
+    $("pbody").innerHTML = `<div class="card"><h2 style="margin-top:0">${t("phase")} ${p.phase} — ${ec(p.name)}</h2>
+      <p>${ec(p.goal)}</p>
+      <div class="bar" style="max-width:420px"><i style="width:${p.percent ?? 0}%"></i></div>
+      <p class="note">${p.percent ?? 0}% · ${stTag(p.status)}
+      ${p.task ? ` · ${t("card")} <code>${esc(p.task)}</code>` : ""} ${p.depends?.length ? ` · ${t("dependsOn")} ${p.depends.map(d => "F"+d).join(", ")}` : ""}</p>
+      <h3>${t("deliverables")}</h3><ul>${(p.items||[]).map(i => `<li>${ec(i)}</li>`).join("")}</ul>${brainHtml(p.brain)}</div>`;
+    if (!stay) show("phases");
+  };
+  for (const b of $("ptabs").children) b.onclick = () => showPhase(+b.dataset.p);
+  showPhase(curPhase ?? (meta.phases.find(p => p.status === "em andamento") || meta.phases.find(p => p.status === "pendente") || meta.phases[0]).phase, true);
+
+  $("systems").innerHTML = `<p class="note">${t("sysNote")}</p>` +
+    systems.map(s => `<details class="sys"><summary><span>${ec(s.name)} <small style="color:var(--muted)">(${s.done}/${s.total})</small></span><div class="bar"><i style="width:${s.percent}%"></i></div><span>${s.percent}%</span></summary>
+      <ul>${s.items.map(i => `<li>${i.proof ? '<b class="mk">✔</b>' : '<b class="mk off">□</b>'} ${ec(i.item)}${i.proof ? ` <span class="tag ok">${esc(i.proof.proof || t("proof"))}</span>` : ""}</li>`).join("")}</ul></details>`).join("");
+
+  const PAGE = 100; let cpage = 0, cfilter = classes.entries;
+  $("classes").innerHTML = `<p class="note">${t("clsNote")(esc(c(classes.source)), esc(classes.schema_version))}</p>
+    <input type="search" id="cq" placeholder="${t("clsSearch")}"><div id="ct"></div><div class="pager" id="cp"></div>`;
+  function renderClasses() {
+    const rows = cfilter.slice(cpage*PAGE, cpage*PAGE+PAGE);
+    $("ct").innerHTML = `<table><tr><th>type_idx</th><th>${t("cls")}</th><th>UUID</th><th>${t("status")}</th></tr>${rows.map(e => `<tr><td class="num">${e.type_idx ?? "—"}</td><td><code>${esc(e.name)}</code></td><td><code>${esc(e.uuid)}</code></td><td><span class="tag">${ec(e.status)}</span></td></tr>`).join("")}</table>`;
+    const pages = Math.max(1, Math.ceil(cfilter.length/PAGE));
+    $("cp").innerHTML = `<button id="pv">‹</button> ${t("page")} ${cpage+1}/${pages} · ${cfilter.length} ${t("nClasses")} <button id="nx">›</button>`;
+    $("pv").onclick = () => { if (cpage > 0) { cpage--; renderClasses(); } };
+    $("nx").onclick = () => { if (cpage < pages-1) { cpage++; renderClasses(); } };
+  }
+  $("cq").oninput = e => { const q = e.target.value.toLowerCase(); cfilter = classes.entries.filter(x => (x.name+" "+x.type_idx+" "+x.uuid).toLowerCase().includes(q)); cpage = 0; renderClasses(); };
+  renderClasses();
+
+  const byProg = p => captures.sessions.filter(s => s.program === p);
+  const cc = t("capCols");
+
+  show(current);
+}
+
+window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (D && TAB_IDS.includes(h) && h !== current) show(h); });
+for (const b of $("lang").children) b.onclick = () => { lang = b.dataset.l; localStorage.setItem("lang", lang); if (D) render(); };
+$("sub").textContent = t("loading");
+load("brain").then(x => { BRAIN = x; if (D) renderBrain(); }).catch(() => {});
+Promise.all(["meta","systems","classes","captures"].map(load).concat(load("i18n").catch(() => ({})), load("discoveries").catch(() => []))).then(all => {
+  DISC = all.pop(); I18N = all.pop(); D = all; render();
+}).catch(e => { $("sub").textContent = t("err") + e; });
+</script>
+<script>
+/* fumaça: uma só, gerada por ruído (WebGL), que corre pela logo, se enrola e se desfaz */
+(() => {
+  const h = document.querySelector("h1.logo"), img = h && h.querySelector("img");
+  if (!img) return;
+  const c = document.createElement("canvas"); c.className = "frente"; h.appendChild(c);
+  const gl = c.getContext("webgl"); if (!gl) return;
+  const M = 60;
+  const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o);
+    if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); return o; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, "attribute vec2 p; void main(){ gl_Position = vec4(p,0.,1.); }"));
+  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `
+    precision mediump float;
+    uniform vec2 res; uniform float t, m;
+    float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
+    float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
+      return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y); }
+    float fbm(vec2 p){ float v = 0., a = .5; for (int i = 0; i < 5; i++) { v += a*noise(p); p = p*2.03 + 11.7; a *= .5; } return v; }
+    void main(){
+      vec2 px = vec2(gl_FragCoord.x, res.y - gl_FragCoord.y) - m;
+      vec2 box = res - 2.*m;
+      float x = px.x/box.x, y = px.y/box.y;
+      float head = mod(t*.09, 1.9);
+      float d = head - x;                       // distância atrás da frente da fumaça
+      vec2 p = px/box.y;
+      vec2 w = vec2(fbm(p*2.2 + vec2(-t*.25, t*.12)), fbm(p*2.2 + vec2(5.2 - t*.18, t*.3))) - .5;
+      float off = y - (.52 + .17*sin(x*9. - t*.7)) + w.y*(.2 + d*.9);
+      float width = .06 + max(d, 0.)*.2;
+      float body = exp(-off*off/(width*width));
+      float wisps = smoothstep(.34, .8, fbm(p*4.5 + w*3.5 + vec2(-t*.35, t*.25)));
+      float trail = smoothstep(-.03, .07, d) * (1. - smoothstep(.25, .95, d));
+      float edge = smoothstep(-.06, .08, x) * (1. - smoothstep(.92, 1.06, x));
+      float a = clamp(body*(.25 + 1.5*wisps)*trail*edge, 0., 1.);
+      vec3 col = mix(vec3(.48,0.,.03), vec3(1.,.04,.05), wisps*body);
+      gl_FragColor = vec4(col*a, a);
+    }`));
+  gl.linkProgram(pr); gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  const uRes = gl.getUniformLocation(pr, "res"), uT = gl.getUniformLocation(pr, "t"), uM = gl.getUniformLocation(pr, "m");
+  const fit = () => { c.width = img.offsetWidth + M*2; c.height = img.offsetHeight + M*2;
+    c.style.width = c.width+"px"; c.style.height = c.height+"px";
+    c.style.left = (img.offsetLeft - M)+"px"; c.style.top = (img.offsetTop - M)+"px";
+    gl.viewport(0, 0, c.width, c.height); gl.uniform2f(uRes, c.width, c.height); gl.uniform1f(uM, M); };
+  new ResizeObserver(fit).observe(img);
+  const tick = now => { gl.uniform1f(uT, now/1000 + 9); gl.drawArrays(gl.TRIANGLES, 0, 3); requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+})();
+</script>
+<script>
+/* morcegos de fumaça pelo site todo (apagar este script desliga) */
+(() => {
+  const c = document.createElement("canvas"), g = c.getContext("2d");
+  c.setAttribute("aria-hidden", "true");
+  c.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50";
+  document.body.appendChild(c);
+  let W = 0, H = 0;
+  const fit = () => { W = c.width = innerWidth; H = c.height = innerHeight; };
+  addEventListener("resize", fit); fit();
+  const puff = document.createElement("canvas"); puff.width = puff.height = 64;
+  { const p = puff.getContext("2d"), r = p.createRadialGradient(32,32,0,32,32,32);
+    r.addColorStop(0, "rgba(196,16,42,.6)"); r.addColorStop(.5, "rgba(120,8,30,.25)"); r.addColorStop(1, "rgba(120,8,30,0)");
+    p.fillStyle = r; p.fillRect(0,0,64,64); }
+  const novo = (b = {}, dentro) => Object.assign(b, { dir:Math.random() < .5 ? 1 : -1, s:2.91 + Math.random()*2.08, v:35 + Math.random()*45,
+    y:H*(.05 + .85*Math.random()), fase:Math.random()*7, bate:9 + Math.random()*5 },
+    { x:dentro ? Math.random()*W : (b.dir > 0 ? -60 : W + 60) });
+  const bats = Array.from({length:innerWidth < 700 ? 3 : 6}, () => { const b = novo({}, true); b.x = Math.random()*W; return b; });
+  const asa = (s, f) => { // uma asa; f = batida (-1 a 1)
+    g.beginPath(); g.moveTo(s*.15, -s*.15);
+    g.quadraticCurveTo(s*.9, -s*(.5 + f*.7), s*2, -s*f*.9);
+    g.quadraticCurveTo(s*1.55, -s*f*.35 + s*.1, s*1.35, -s*f*.3 + s*.45);
+    g.quadraticCurveTo(s*1.05, s*.05, s*.75, s*.45);
+    g.quadraticCurveTo(s*.5, s*.15, s*.12, s*.35); g.closePath(); g.fill(); };
+  let fumos = [], last = 0;
+  const tick = now => {
+    const dt = Math.min((now - last)/1000, .05); last = now; const t = now/1000;
+    g.clearRect(0,0,W,H);
+    for (const b of bats) {
+      b.x += b.dir*b.v*dt;
+      if (b.x < -80 || b.x > W + 80) { novo(b); b.x = b.dir > 0 ? -60 : W + 60; }
+      b.py = b.y + Math.sin(t*.9 + b.fase)*30 + Math.sin(t*2.3 + b.fase*2)*8;
+      if (Math.random() < dt*14) fumos.push({ x:b.x - b.dir*b.s, y:b.py, s:b.s, vx:-b.dir*(4 + Math.random()*10), vy:(Math.random()-.6)*12, age:0, life:1.2 + Math.random() });
+    }
+    fumos = fumos.filter(f => (f.age += dt) < f.life);
+    for (const f of fumos) { const k = f.age/f.life, d = f.s*(1.6 + k*3); f.x += f.vx*dt; f.y += f.vy*dt;
+      g.globalAlpha = (1-k)*.4; g.drawImage(puff, f.x-d/2, f.y-d/2, d, d); }
+    g.globalAlpha = .95; g.fillStyle = "#c4102a"; g.shadowColor = "#ff3b4f"; g.shadowBlur = 4;
+    for (const b of bats) {
+      const f = Math.sin(t*b.bate + b.fase), s = b.s;
+      g.save(); g.translate(b.x, b.py); g.rotate(b.dir*.12);
+      asa(s, f); g.scale(-1, 1); asa(s, f);
+      g.beginPath(); g.ellipse(0, s*.1, s*.2, s*.4, 0, 0, 7); g.fill();
+      g.beginPath(); g.moveTo(-s*.2, -s*.1); g.lineTo(-s*.18, -s*.55); g.lineTo(0, -s*.3); g.lineTo(s*.18, -s*.55); g.lineTo(s*.2, -s*.1); g.fill();
+      g.restore();
+    }
+    g.shadowBlur = 0;
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+})();
+</script>
+<script>
+</script>
+
+<script>
+/* olhos da Isabela pulsando (apagar este script desliga) */
+function desenharOlhos(host, medida) {
+  const c = document.createElement("canvas"), g = c.getContext("2d"), olhos = new Image();
+  olhos.src = "assets/olhos.webp";
+  c.setAttribute("aria-hidden", "true");
+  // por cima, em modo "screen": só soma luz, o texto continua legível
+  c.style.cssText = "position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen";
+  host.appendChild(c);
+  let W = 0, H = 0, cx = 0, cy = 0, larg = 0;
+  const fit = () => { W = c.width = host.clientWidth; H = c.height = host.clientHeight; ({ larg, cx, cy } = medida(W)); };
+  addEventListener("resize", fit); fit();
+    const tick = now => {
+    const pulso = Math.pow(.5 + .5*Math.sin(now/1000*2.1), 4);
+    g.clearRect(0,0,W,H); g.globalCompositeOperation = "lighter";
+    const lw = larg*(1 + .06*pulso), lh = lw*(480/870), x = cx - lw/2, y = cy - lh/2;
+    // pulsar discreto atrás dos olhos
+    const raio = larg*(.75 + .14*pulso), brilho = g.createRadialGradient(cx,cy,0, cx,cy,raio);
+    brilho.addColorStop(0, `rgba(190,0,18,${.12 + .2*pulso})`); brilho.addColorStop(1, "rgba(120,0,12,0)");
+    g.save(); g.translate(cx,cy); g.scale(1,.6); g.translate(-cx,-cy);
+    g.globalAlpha = 1; g.fillStyle = brilho; g.fillRect(cx-raio, cy-raio, raio*2, raio*2); g.restore();
+    if (olhos.complete && olhos.naturalWidth) {
+      g.globalAlpha = .6 + .4*pulso; g.drawImage(olhos, x, y, lw, lh);
+      g.globalAlpha = .55*pulso; g.drawImage(olhos, x, y, lw, lh);   // dobra a força na batida
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+/* fogo dentro dos olhos (apagar este script desliga) */
+function fogoOlhos(host, medida) {
+  const c = document.createElement("canvas"), gl = c.getContext("webgl");
+  if (!gl) return;
+  c.setAttribute("aria-hidden", "true");
+  c.style.cssText = "position:absolute;pointer-events:none;mix-blend-mode:screen";
+  const prog = gl.createProgram();
+  const sh = (tipo, src) => { const s = gl.createShader(tipo); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s)); gl.attachShader(prog, s); };
+  sh(gl.VERTEX_SHADER, "attribute vec2 p; varying vec2 v; void main(){ v = p*.5+.5; gl_Position = vec4(p,0.,1.); }");
+  sh(gl.FRAGMENT_SHADER, `precision mediump float; varying vec2 v; uniform float t; uniform sampler2D olho;
+    float h(vec2 p){ return fract(sin(dot(p, vec2(41.3,289.1)))*4375.85); }
+    float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
+      return mix(mix(h(i),h(i+vec2(1,0)),f.x), mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x), f.y); }
+    float fbm(vec2 p){ return .57*n(p) + .29*n(p*2.1) + .14*n(p*4.3); }
+    // fumaça que escapa de uma ponta: p = ponta, d = direção
+    float fumo(vec2 q, vec2 p, vec2 d){
+      vec2 r = (q - p) * vec2(1., .552);
+      float s = dot(r, d), l = dot(r, vec2(-d.y, d.x));
+      l += (fbm(vec2(s*9. - t*1.1, p.x*7.)) - .5) * (.03 + s*.55);       // serpenteia
+      float w = .012 + max(s,0.)*.2;
+      float n1 = fbm(vec2(s*16. - t*1.9 + p.x*5., l*26.));
+      return exp(-l*l/(w*w)) * smoothstep(-.03,.03,s) * (1. - smoothstep(.08,.38,s)) * smoothstep(.2,.8,n1);
+    }
+    void main(){
+      vec2 q = vec2(v.x*1.8 - .4, (1.-v.y)*1.9 - .9);   // coordenadas do desenho dos olhos
+      float a = fbm(vec2(q.x*16., q.y*14. + t*2.4));
+      float b = fbm(vec2(q.x*34. + (a-.5)*4., q.y*20. + t*4.8));
+      float r = texture2D(olho, q).r * step(0.,q.x) * step(q.x,1.) * step(0.,q.y) * step(q.y,1.);                          // o fogo não passa do desenho
+      float ponta = 1. - smoothstep(.16,.28,q.x) + smoothstep(.72,.84,q.x);   // o "puxado"
+      float m = max(smoothstep(.12,.6,r), ponta*smoothstep(.03,.25,r));
+      float f = m * smoothstep(.34 - .1*ponta,.78, a*.55 + b*.55);   // labaredas subindo dentro dele
+      vec3 cor = vec3(.35,0.,.03)*smoothstep(0.,.3,f) + vec3(.65,.04,0.)*smoothstep(.25,.7,f)
+               + vec3(0.,.42,.04)*smoothstep(.65,1.,f);
+      float fu = fumo(q, vec2(.04,.39), vec2(-.8,-.6)) + fumo(q, vec2(.96,.29), vec2(.8,-.6));
+      cor += vec3(.78,0.,.04) * fu * (1. - smoothstep(.03,.2,r));
+      gl_FragColor = vec4(cor, 1.);
+    }`);
+  gl.linkProgram(prog); gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  const ut = gl.getUniformLocation(prog, "t");
+  const fit = () => { const { larg:lw, cx, cy } = medida(host.clientWidth), lh = lw*(480/870), nit = 2;
+    c.width = Math.round(lw*1.8*nit); c.height = Math.round(lh*1.9*nit);
+    Object.assign(c.style, { left:(cx - lw*.9)+"px", top:(cy - lh*1.4)+"px", width:(lw*1.8)+"px", height:(lh*1.9)+"px" });
+    gl.viewport(0, 0, c.width, c.height); };
+  const img = new Image();
+  img.onload = () => {
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    for (const [k,val] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])
+      gl.texParameteri(gl.TEXTURE_2D, k, val);
+    host.appendChild(c); addEventListener("resize", fit); fit();
+    const tick = now => { gl.uniform1f(ut, now/1000 % 600); gl.drawArrays(gl.TRIANGLES, 0, 3); requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  };
+  img.src = "assets/olhos.webp";
+}
+{ // onde os olhos aparecem: rodapé
+  const rodape = document.createElement("div"); rodape.id = "rodape-olhos";
+  rodape.style.cssText = "position:relative;height:140px;overflow:hidden;pointer-events:none";
+  document.body.appendChild(rodape);
+  const noRodape = W => ({ larg:Math.min(130, W*.4), cx:W/2, cy:95 });
+  desenharOlhos(rodape, noRodape); fogoOlhos(rodape, noRodape);
+}
+</script>
+</body>
+</html>
