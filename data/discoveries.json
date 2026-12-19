@@ -1,0 +1,121 @@
+[
+  {
+    "date": "2026-12-06",
+    "feeds_phases": [
+      4,
+      5,
+      7
+    ],
+    "id": "D-0001",
+    "kind": "análise",
+    "proof": "medido nas capturas",
+    "status": "confirmada",
+    "what": "Endereços (RVA) das funções do cliente onde o datagrama já está decifrado (0x5dd5bd0) e onde os frames de saída são escritos (0x5dcbf30)."
+  },
+  {
+    "date": "2026-12-06",
+    "feeds_phases": [
+      3,
+      4,
+      8,
+      12,
+      13
+    ],
+    "id": "D-0002",
+    "kind": "capturas",
+    "proof": "medido nas capturas",
+    "status": "confirmada",
+    "what": "Ledgers avulsos e comprimidos (zstd) de regiões inteiras estavam fora do corpus: 10 sessões, 2.402.506 eventos e mais de 10 milhões de linhas de fragments."
+  },
+  {
+    "date": "2026-12-06",
+    "feeds_phases": [],
+    "id": "D-0003",
+    "kind": "capturas",
+    "proof": "medido nas capturas",
+    "status": "confirmada",
+    "what": "A única sessão vazia do corpus é uma captura em que o jogo fechou 13 s após abrir, antes de conectar (0 pacotes)."
+  },
+  {
+    "date": "2026-12-06",
+    "feeds_phases": [
+      3
+    ],
+    "id": "D-0005",
+    "kind": "protocolo",
+    "proof": "medido nas capturas",
+    "status": "confirmada",
+    "what": "As mensagens de entrada são cortadas por um tamanho no mesmo código de prefixo; dentro do canal 1 os membros de estado vêm encostados (identificador, tipo, conteúdo) sem campo de tamanho."
+  },
+  {
+    "date": "2026-12-06",
+    "feeds_phases": [
+      3,
+      7
+    ],
+    "id": "D-0006",
+    "kind": "protocolo",
+    "proof": "medido nas capturas",
+    "status": "confirmada",
+    "what": "Mensagens enviadas pelo cliente: cada registro é verificação CRC32 + tamanho + 16 bytes de identificador + mensagem. Corte e verificação 100% exatos."
+  },
+  {
+    "date": "2026-12-06",
+    "feeds_phases": [
+      3,
+      7,
+      12
+    ],
+    "id": "D-0007",
+    "kind": "protocolo",
+    "proof": "medido nas capturas",
+    "status": "confirmada",
+    "what": "Os 16 bytes das mensagens enviadas são o identificador da entidade que recebe a chamada (zero nas mensagens da própria conexão, como ping e anti-cheat). A fonte chamava de sessão, com significado desconhecido."
+  },
+  {
+    "date": "2026-12-06",
+    "feeds_phases": [
+      3,
+      4,
+      12
+    ],
+    "id": "D-0009",
+    "kind": "protocolo",
+    "proof": "medido nas capturas",
+    "status": "confirmada",
+    "what": "O estado do jogo (bundles) chega em pacotes não confiáveis do canal 1; todos cortam exato com o código de prefixo. Os corpos de membro registrados pelo cliente aparecem inteiros nos nossos dados."
+  },
+  {
+    "date": "2026-12-06",
+    "feeds_phases": [
+      3,
+      4,
+      12
+    ],
+    "id": "D-0010",
+    "kind": "protocolo",
+    "proof": "medido nas capturas",
+    "status": "confirmada",
+    "what": "O pacote de estado tem cabeçalho fixo e payload com grupos de itens (interesse, quantidade, itens com índice e tipo); o corpo de cada item não tem tamanho. Os pacotes de estado se leem até o fim quando o corpo de cada tipo é conhecido."
+  },
+  {
+    "date": "2026-12-07",
+    "feeds_phases": [
+      4,
+      6,
+      7,
+      8,
+      10,
+      12,
+      13,
+      14,
+      15,
+      17
+    ],
+    "id": "D-0011",
+    "kind": "capturas",
+    "proof": "medido nas capturas",
+    "status": "confirmada",
+    "what": "Atlas do corpus: 63 dos 86 componentes pedidos pelas fases aparecem nas capturas; 23 não aparecem em nenhuma das 1.366 sessões (Aoi, ServerTransfer, HubLocalCache, Interest, Debug, AreaSpawner, PointSpawner, AIManager, BehaviorTree, Pathing, Perception, AITargetSelector, SlopeSlider, CombatText, Stimulus, HitVolume, PrefabRefinery, CurrencyConversion, Territory, SiegeWarfare, Arena, Invasion, RaidSetup). Vários são do lado do servidor (IA, spawn) e talvez nunca trafeguem; antes de pedir captura nova, conferir se o componente é replicado."
+  }
+]
